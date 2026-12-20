@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "runtime_mode": "LOCAL",
+  "public_registration": false,
+  "live_ai_enabled": false,
+  "external_fetch_enabled": false,
+  "external_write_enabled": false,
+  "production_deployment_approved": false,
+  "timezone_suggestion": "Asia/Shanghai",
+  "timezone_confirmed": false,
+  "live_grant_required": true,
+  "sensitivity": {
+    "S0": {
+      "external_ai": "FEATURE_PERMISSION",
+      "offline": "ALLOWED"
+    },
+    "S1": {
+      "external_ai": "USER_POLICY_REQUIRED",
+      "offline": "RECENT_ONLY"
+    },
+    "S2": {
+      "external_ai": "DENY_BY_DEFAULT_PER_ITEM_AUTHORIZATION",
+      "offline": "DENY_BY_DEFAULT_MINIMUM_SCHEDULE_EXCEPTION"
+    },
+    "S3": {
+      "external_ai": "DENY",
+      "offline": "DENY"
+    }
+  },
+  "budgets": {
+    "currency": "CNY",
+    "monthly_ai_tool_limit": "100.00",
+    "automatic_job_limit": "2.00",
+    "alert_thresholds": [
+      0.6,
+      0.8,
+      1.0
+    ],
+    "unknown_charge_reservation_release": false
+  },
+  "limits": {
+    "upload_bytes": 52428800,
+    "voice_quick_note_seconds": 300,
+    "meeting_audio_seconds": 7200,
+    "sync_batch": 100,
+    "pull_page": 500,
+    "local_reminder_horizon_days": 14,
+    "local_reminder_max_items": 128,
+    "server_occurrence_horizon_days": 90,
+    "worker_tick_seconds": 15,
+    "safe_retry_max": 2,
+    "ai_concurrency": 1,
+    "critical_reminder_worker_reserved": true
+  },
+  "retention": {
+    "change_log_days": 90,
+    "operation_receipts_days": 90,
+    "audio_days": 7,
+    "call_metadata_days": 30,
+    "soft_delete_days": 30,
+    "hourly_backups": 48,
+    "daily_backups": 30,
+    "monthly_backups": 12
+  },
+  "release": {
+    "status": "SPEC_ONLY",
+    "real_device_gate": "NOT_RUN",
+    "business_uat": "NOT_RUN",
+    "restore_gate": "NOT_RUN",
+    "production_approved": false
+  }
+}

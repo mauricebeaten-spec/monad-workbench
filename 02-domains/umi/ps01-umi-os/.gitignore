@@ -1,0 +1,7 @@
+# Keep the personal role local.
+/UMI_PERSONA_SPEC.md
+.env*
+.local*/
+test-results/
+playwright-report/
+coverage/

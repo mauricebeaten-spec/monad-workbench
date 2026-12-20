@@ -1,0 +1,151 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "source_system": {
+      "type": "string",
+      "enum": [
+        "MVP-01",
+        "MVP-02",
+        "MVP-03",
+        "MVP-04",
+        "MVP-05",
+        "USER"
+      ]
+    },
+    "export_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_synthetic": {
+      "type": "boolean"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "external_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "REPORT",
+              "SIGNAL",
+              "PROJECT_STATUS",
+              "FOLLOW_UP",
+              "RESEARCH_RESULT"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "content_markdown": {
+            "type": "string",
+            "maxLength": 200000
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locator": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "url",
+                "title"
+              ]
+            }
+          },
+          "sensitivity": {
+            "type": "string",
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ]
+          }
+        },
+        "required": [
+          "external_id",
+          "source_version",
+          "record_type",
+          "title",
+          "content_markdown",
+          "observed_at",
+          "evidence",
+          "sensitivity"
+        ]
+      },
+      "maxItems": 500
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_system",
+    "export_id",
+    "generated_at",
+    "is_synthetic",
+    "records"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mwb.invalid/contracts/external-import.schema.json",
+  "title": "只读成果导入；目标workspace由服务端根据connection授权决定，不接受payload自授权限"
+}

@@ -1,0 +1,263 @@
+/* The notebook adapts to the writing pane. A docked editor can halve the space at the same viewport. */
+.nb-page .workspace-main { min-width:0 }
+.app-shell.nb-page.r3 .page-heading { margin:0 0 14px; align-items:center; min-width:0; gap:12px }
+.app-shell.nb-page.r3 .page-heading > div { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 14px; min-width:0 }
+.app-shell.nb-page.r3 .page-heading h1 { margin:0; line-height:1.3 }
+.app-shell.nb-page.r3 .page-heading .page-subtitle {
+ margin:0; min-width:0; max-width:100%; color:#685e77; overflow-wrap:anywhere; font-size:13px;
+}
+.app-shell.nb-page.r3 .page-heading .primary { flex:none; width:auto; padding-inline:15px }
+.nb-page .notes-section {
+ min-width:0; container:book / inline-size; font-variant-numeric:tabular-nums; --book-ink:#262037;
+ --book-muted:#655e76; --book-accent:#624aa3; --book-line:#e3dded;
+}
+.app-shell.nb-page.r3 .notes-toolbar.nb-controls {
+ display:grid; grid-template-columns:minmax(175px,1fr) auto auto auto auto;
+ align-items:center; gap:6px; min-width:0; margin:0 0 12px; padding:8px;
+}
+.nb-controls .nb-search {
+ display:flex; align-items:center; min-width:0; gap:8px; padding-inline:12px 0;
+ color:#74658c; background:#fff; border:1px solid #d7cee8; border-radius:11px; height:44px;
+}
+.nb-controls .nb-search:focus-within { outline:2px solid #856abe; outline-offset:1px }
+.nb-controls .nb-search > svg { flex:none }
+.app-shell.r3.nb-page .nb-controls .nb-search input {
+ flex:1; width:0; min-width:0; height:42px; min-height:0; max-width:100%; padding:0; border:none; box-shadow:none;
+ font-size:15px; font-weight:450; color:var(--book-ink); background:none; border-radius:0;
+}
+.app-shell.r3.nb-page .nb-controls .nb-search input:focus { outline:none }
+.nb-controls .nb-search input::placeholder { color:#706882; opacity:1; font-size:14px }
+.nb-controls .nb-search kbd { margin-right:10px; color:#766b86; background:#f7f5fb; border:1px solid var(--book-line); padding:0 6px; line-height:21px; border-radius:5px }
+.app-shell.nb-page.r3 .nb-controls .nb-search .icon-button { flex:none; width:44px; height:42px; color:var(--book-accent) }
+.app-shell.nb-page.r3 .nb-controls select {
+ height:44px; min-width:0; width:auto; margin:0; padding:0 5px 0 9px; border:1px solid transparent;
+ color:#433a55; background-color:transparent; border-radius:9px; cursor:pointer; font-size:13px; font-weight:550;
+}
+.app-shell.nb-page.r3 .nb-controls select:hover { background-color:#f0ecf7 }
+.nb-controls > .nb-count { border:0; min-width:0; color:var(--book-muted); font-size:12px; white-space:nowrap; text-align:center; padding:0 5px }
+.nb-count b { color:var(--book-ink); font-weight:600 }
+.app-shell.r3 .nb-controls .nb-toggle {
+ width:auto; min-width:0; height:44px; padding-inline:12px; font-weight:600; white-space:nowrap;
+ color:var(--book-accent); background:#f2eeFA; border-radius:10px; font-size:13px;
+}
+.app-shell.r3 .nb-controls .nb-toggle:is(:hover,[aria-pressed=true]) { color:#50358c; background:#e7dff7 }
+.app-shell.r3 .nb-controls .nb-toggle:disabled { color:#736b83; cursor:default }
+.app-shell.nb-page .bulk-actions.nb-pick,.nb-page .book-issue {
+ display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; padding:6px 8px 6px 14px;
+ margin:0 0 10px; border:1px solid #d6c9ed; background:#f7f4fe; border-radius:14px; font-size:14px; color:#413459;
+}
+.app-shell.nb-page .bulk-actions.nb-pick {
+ position:sticky; top:66px; z-index:9; box-shadow:0 4px 12px #4333540c; line-height:1.5;
+}
+.nb-page .book-issue { color:#76310d; background:#fff7ee; border-color:#efddce }
+.nb-page .book-issue button { font-weight:600; color:inherit; border:0; border-radius:8px; background:#fff; min-height:44px; padding-inline:10px }
+.app-shell.nb-page .bulk-actions.nb-pick button { font-size:13px; width:auto; padding-inline:12px; color:#883350; border-color:#ead8e0; min-height:44px }
+.nb-page .nb-pick strong { font-weight:650; font-size:17px; color:var(--book-accent) }
+.app-shell.nb-page.r3 .note-list.nb-list { padding:3px 14px }
+.app-shell.nb-page.r3 .note-list.nb-list > .note-row {
+ min-width:0; display:flex; align-items:center; padding:0 0 0 16px; gap:8px; scroll-margin-block:140px 95px;
+}
+.app-shell.nb-page .note-list.nb-list .note-row :is(button,input) { scroll-margin-block:140px 100px }
+.app-shell.nb-page .note-list.nb-list .note-row .selection-target {
+ display:grid; place-items:center; flex:none; width:44px; min-height:53px; padding:0; margin:0; cursor:pointer;
+}
+.nb-page .nb-list .selection-target input { cursor:pointer; accent-color:var(--book-accent); width:19px; height:19px; margin:0 }
+.app-shell.nb-page.r3 .note-list.nb-list .note-open {
+ display:block; flex:1; min-width:0; min-height:64px; padding:12px 0; text-align:left; overflow:visible; border:0;
+}
+.nb-page .nb-list .note-open:focus-visible { outline-offset:1px; border-radius:6px }
+.app-shell.nb-page .note-list.nb-list .note-main {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; min-width:0; gap:16px; width:100%; white-space:normal;
+}
+.app-shell.nb-page .note-list.nb-list .note-copy { display:grid; gap:4px; min-width:0 }
+.nb-page .nb-list .nb-subject { display:flex; align-items:center; gap:8px; min-width:0 }
+.app-shell.nb-page .note-list.nb-list :is(.note-title,.note-excerpt) {
+ display:block; min-width:0; color:var(--book-ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+ font-size:15px; font-weight:610; line-height:1.55;
+}
+.app-shell.nb-page .note-list.nb-list .note-excerpt { color:#615a71; font-size:13.5px; font-weight:410 }
+.nb-list mark { color:#3d2d1e; background:#ffe7a0; border-radius:3px; font-weight:600 }
+.app-shell.nb-page .note-list.nb-list .note-pin-badge {
+ flex:none; display:inline-flex; align-items:center; background:#eee9f8; color:#533994; font-size:11px;
+ font-weight:600; padding:1px 6px; line-height:1.6; border-radius:5px; margin:0;
+}
+.app-shell.nb-page .note-list.nb-list .note-meta {
+ display:flex; flex-wrap:wrap; justify-content:flex-end; align-content:center; align-items:center; max-width:150px;
+ gap:4px 8px; font-size:12px; color:var(--book-muted); white-space:nowrap; margin:0; line-height:1.5;
+}
+.app-shell.nb-page .nb-list .note-meta .workspace-tag {
+ font-size:12px; max-width:105px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:1px 7px;
+}
+.nb-page .nb-list .nb-group { display:inline-flex; align-items:center; gap:4px; color:#625079 }
+.nb-page .nb-list time { font-family:"Segoe UI Variable Text","Segoe UI",sans-serif; font-variant-numeric:tabular-nums; line-height:20px }
+.app-shell.nb-page .nb-list .row-more { position:relative; flex:none; align-self:center; gap:1px }
+.app-shell.nb-page .nb-list .row-more:has(> .more-menu) { z-index:7 }
+.app-shell.nb-page .nb-list .row-more > .icon-button { width:42px; height:44px; border-radius:11px; color:#6f6480 }
+.app-shell.nb-page .nb-list .row-more > .note-pin-button[aria-pressed=true] { background:#eee9f8; color:#6446a7 }
+.app-shell.nb-page .nb-list .row-more > .nb-more { font-size:19px; font-weight:650; letter-spacing:1px; padding:0 }
+.app-shell.nb-page .nb-list .row-more > .icon-button:is(:hover,[aria-expanded=true]) { background:#e7e1f2; color:#523985 }
+.app-shell.nb-page.r3 .note-list.nb-list .note-row .row-more > .more-menu {
+ margin:0; overflow:auto; overscroll-behavior:contain; background:#fff;
+}
+.app-shell.nb-page .note-list.nb-list .note-row .more-menu button { scroll-margin:0; min-height:44px; }
+.app-shell.nb-page.r3 .note-list.nb-list .note-row .row-more > .nb-up { top:auto; bottom:100% }
+.app-shell.nb-page.r3 .note-list.nb-list .note-row .row-more > .nb-down { top:100%; bottom:auto }
+.app-shell.nb-page .notes-section .load-more { min-height:44px; margin-block:14px; scroll-margin-bottom:110px }
+@container book (max-width:720px) {
+ .app-shell.nb-page.r3 .notes-toolbar.nb-controls { grid-template-columns:minmax(0,1fr) auto auto; gap:4px 6px }
+ .app-shell.nb-page .nb-controls .nb-search { grid-column:1/3 }
+ .nb-controls .nb-toggle { grid-column:3; grid-row:1 }
+ .nb-controls .nb-count { justify-self:end }
+ .app-shell.nb-page.r3 .nb-controls select { justify-self:start }
+}
+@container book (max-width:620px) {
+ .app-shell.nb-page.r3 .notes-toolbar.nb-controls { grid-template-columns:95px minmax(94px,1fr) auto; margin-bottom:10px; padding:7px 7px 2px }
+ .nb-controls .nb-search kbd { display:none }
+}
+/* Keep the row and its intrinsic height on the same side of the mobile layout transition. */
+@container book (max-width:744px) {
+ .app-shell.nb-page.r3 .note-list.nb-list { padding:2px 8px }
+ .app-shell.nb-page.r3 .note-list.nb-list > .note-row { padding-inline-start:12px; gap:3px }
+ .app-shell.nb-page .note-list.nb-list .note-main { grid-template-columns:minmax(0,1fr); gap:6px }
+ .app-shell.nb-page .note-list.nb-list .note-meta { flex-wrap:wrap; max-width:100%; min-width:0; justify-content:start }
+ .app-shell.nb-page .note-list.nb-list .note-copy { gap:2px }
+ .app-shell.nb-page .note-list.nb-list .note-excerpt { font-size:13px }
+ .app-shell.nb-page .note-list.nb-list .note-row:has(.selection-target) { padding-inline-start:4px }
+ .app-shell.nb-page.r3 .note-list.nb-list .note-open { padding-block:10px }
+ .app-shell.nb-page .nb-list .row-more > .icon-button { min-width:44px }
+}
+@container book (max-width:350px) {
+ .app-shell.nb-page.r3 .notes-toolbar.nb-controls { grid-template-columns:85px 85px minmax(0,1fr); gap:2px }
+ .app-shell.nb-page.r3 .nb-controls select { max-width:100%; padding-inline:2px; font-size:12px }
+ .app-shell.nb-page .nb-controls .nb-search { padding-left:6px; gap:4px }
+ .app-shell.nb-page .nb-controls .nb-count { padding:0 2px; font-size:11px; white-space:normal }
+ .app-shell.r3 .nb-controls .nb-toggle { padding-inline:2px; font-size:12px }
+ .app-shell.nb-page .nb-list .row-more { flex-direction:column }
+ .app-shell.nb-page .bulk-actions.nb-pick { font-size:13px; padding-inline:10px 5px }
+ .app-shell.nb-page .bulk-actions.nb-pick button { padding-inline:8px }
+}
+@media(max-width:720px){
+ .app-shell.nb-page.r3 .page-heading { margin-bottom:10px; gap:8px }
+ .app-shell.nb-page.r3 .page-heading h1 { font-size:24px }
+ .app-shell.nb-page.r3 .page-heading > div { gap:3px 10px }
+ .app-shell.nb-page.r3 .page-heading .primary { padding-inline:12px }
+ .app-shell.nb-page.r3 .topbar { min-height:54px; padding:4px 10px; flex-wrap:nowrap; gap:2px; align-items:center }
+ .app-shell.nb-page.r3 .topbar .top-actions { flex:0 1 auto; width:auto; justify-content:flex-end; gap:4px; min-width:0 }
+ .app-shell.nb-page.r3 .topbar .breadcrumb { flex:1 1 auto; min-width:44px; width:auto; gap:5px }
+ .app-shell.nb-page.r3 .topbar .breadcrumb :is(.location-scope,.location-divider) { display:none }
+ .app-shell.nb-page.r3 .topbar .top-actions .quick-trigger { padding-inline:10px; width:auto }
+ .app-shell.nb-page.r3 .topbar .top-actions .quick-trigger .toolbar-wide { display:none }
+ .app-shell.nb-page.r3 .workspace-main { padding-top:12px }
+ .app-shell.nb-page .bulk-actions.nb-pick { top:56px }
+}
+@media(max-width:385px){
+ .app-shell.nb-page.r3 .topbar .breadcrumb .location-page { display:none }
+ .app-shell.nb-page.r3 .topbar { padding-inline:6px }
+ .app-shell.nb-page.r3 .topbar .top-actions .quick-trigger svg { display:none }
+}
+
+.app-shell .note-editor-form .nb-shared { font-size:13px; color:#823a15; background:#fff3de; padding:3px 7px; border-radius:6px; line-height:1.6 }
+.app-shell .note-editor-form :is(.conflict-box,.conflict-box pre,.error) { min-width:0; overflow-wrap:anywhere }
+.app-shell .note-editor-form .conflict-box pre { white-space:pre-wrap }
+
+/* The review and exit controls travel with a multi-page selection. */
+.app-shell.nb-page .bulk-actions.nb-pick {
+ display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:5px;
+ padding:5px 6px; font-variant-numeric:tabular-nums;
+}
+.app-shell.nb-page .bulk-actions.nb-pick .nb-check,
+.app-shell.nb-page .bulk-actions.nb-pick .nb-end {
+ display:inline-flex; align-items:center; gap:8px; padding:0 11px; font-weight:550;
+ border:0; border-radius:9px; background:transparent; color:var(--book-accent);
+ min-width:44px; white-space:nowrap; justify-self:start;
+}
+.app-shell.nb-page .bulk-actions.nb-pick .nb-end { color:var(--book-muted); justify-content:center }
+.app-shell.nb-page .nb-pick :is(.nb-end,.nb-check):enabled:hover { background:#eae3f7 }
+.nb-check-label { padding-left:10px; border-left:1px solid #d5cae9 }
+.app-shell.nb-page .nb-pick :disabled { cursor:default }
+.app-shell.nb-page .nb-pick .nb-check:disabled { opacity:1 }
+.nb-check:disabled :is(svg,.nb-check-label) { visibility:hidden }
+.app-shell.nb-page .nb-pick .nb-move { white-space:nowrap; letter-spacing:normal; line-height:1.4 }
+@container book (max-width:410px) {
+ .app-shell.nb-page .bulk-actions.nb-pick { gap:2px; padding:4px }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-end { padding:0 5px }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-check { padding:0 7px; gap:5px }
+ .nb-check-label { padding-left:6px }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-move { padding-inline:8px }
+}
+@container book (max-width:342px) {
+ .nb-check svg { display:none }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-check { padding:0 4px; gap:3px }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-check .nb-check-label { padding-left:4px }
+ .app-shell.nb-page .bulk-actions.nb-pick .nb-move { font-size:12px; padding-inline:6px }
+}
+.app-shell.nb-page dialog.nb-review {
+ width:min(556px,calc(100vw - 28px)); max-width:100%; max-height:min(76dvh,780px);
+ border:1px solid var(--book-line); padding:0; margin:auto; border-radius:18px;
+ overflow:hidden; color:var(--book-ink); background:#fff; font-variant-numeric:tabular-nums;
+}
+.app-shell.nb-page dialog.nb-review[open] { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto }
+.app-shell.nb-page .nb-review > header,
+.app-shell.nb-page .nb-review > footer {
+ display:flex; align-items:center; justify-content:space-between;
+ min-width:0; padding:12px 22px; margin:0; background:white; border:0; position:static;
+}
+.app-shell.nb-page .nb-review > header { padding-bottom:3px }
+.app-shell.nb-page .nb-review > header h2 { font-size:21px; color:var(--book-ink); margin:0 }
+.app-shell.nb-page .nb-review > footer { justify-content:end; border-top:1px solid var(--book-line) }
+.app-shell.nb-page .nb-review button { min-height:44px; min-width:44px; line-height:1.4 }
+.app-shell.nb-page .nb-review > footer button { width:auto; padding-inline:28px }
+.nb-review-summary {
+ display:flex; flex-wrap:wrap; gap:1px 18px; justify-content:space-between; align-items:baseline;
+ padding:0 22px 14px; color:var(--book-muted); font-size:13px; line-height:1.65;
+ border-bottom:1px solid var(--book-line); outline:none;
+}
+.nb-review-summary strong { color:var(--book-accent); font-size:17px }
+.app-shell.nb-page .nb-review-list {
+ min-width:0; margin:0; padding:0 21px; overflow:auto; overscroll-behavior:contain; list-style:none; background:#fcfbfe;
+}
+.nb-review-item {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center;
+ padding:15px 1px; border-bottom:1px solid var(--book-line);
+}
+.nb-review-item:last-child { border:0 }
+.nb-review-copy { min-width:0; overflow-wrap:anywhere; line-height:1.55; font-size:15px }
+.nb-count-live { position:absolute; overflow:hidden; clip-path:inset(50%); width:1px; height:1px }
+.nb-review-copy summary { cursor:pointer; list-style:none; border-radius:5px }
+.nb-review-copy summary::-webkit-details-marker { display:none }
+.nb-review-copy:not([open]) :is(strong,.nb-sample) {
+ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.nb-review-copy[open] .nb-sample { display:none }
+.nb-review-copy .nb-original { margin:9px 0 3px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.72; user-select:text }
+.nb-review-copy[open] .nb-review-context svg { transform:rotate(90deg) }
+.nb-review-copy .nb-sample { color:var(--book-muted); font-size:13px; line-height:1.6 }
+.nb-review-item .nb-unpick { align-self:start }
+.nb-review-copy strong { display:block; margin:5px 0 2px; font-weight:600; white-space:pre-line }
+.nb-review-copy p { margin:0; font-size:13px; color:var(--book-muted); line-height:1.6 }
+.nb-review-context { display:flex; gap:8px; flex-wrap:wrap; align-items:center; color:var(--book-muted); font-size:12px }
+.nb-review-context .workspace-tag { max-width:100%; overflow:hidden; text-overflow:ellipsis }
+.app-shell.nb-page .nb-review-list .nb-unpick {
+ font-size:13px; font-weight:550; width:auto; background:white; color:var(--book-accent);
+ padding-inline:10px; border:1px solid var(--book-line); border-radius:10px;
+}
+.app-shell.nb-page .nb-review-list .nb-unpick:hover { border-color:#b1a2db; background:#f3effc }
+@media(max-width:600px),(max-height:560px){
+ .app-shell.nb-page dialog.nb-review { max-height:calc(100dvh - 24px) }
+ .app-shell.nb-page .nb-review > header,.app-shell.nb-page .nb-review > footer { padding:6px 14px }
+ .nb-review-summary { padding:0 14px 9px; gap:1px 9px }
+ .app-shell.nb-page .nb-review-list { padding-inline:13px }
+ .app-shell.nb-page .nb-review > footer button { width:100% }
+ .nb-review-item { gap:10px }
+}
+
+/* Skip off-screen work on long lists. Keep short rows, focus rings and open menus in normal layout. */
+@media screen {
+.app-shell.nb-page .nb-list.nb-long > .note-row:has(.note-excerpt):not(:focus-within):not(:has(.more-menu)) {
+ content-visibility:auto;
+ contain-intrinsic-block-size:auto 78.2px;
+}
+@container book (max-width:744px) {
+ .app-shell.nb-page .nb-list.nb-long > .note-row:has(.note-excerpt):not(:focus-within):not(:has(.more-menu)) { contain-intrinsic-block-size:auto 97.4px }
+}
+}

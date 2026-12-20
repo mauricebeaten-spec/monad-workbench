@@ -1,0 +1,139 @@
+/* The native D362 sheet supplies the board, typography and drawer. The shared
+   reference supplies the domain tones and namespaced workbench primitives. */
+@import url("../../../../../../01-kernel/design-system/monad-editorial.css") layer(monad-reference);
+
+@media (min-width:1200px) {
+  .app-shell.p011.r3 { --sidebar-width:224px; }
+}
+.app-shell .umi-watch-strip {
+  width:100%; flex:none; display:flex; align-items:center; gap:16px;
+  min-height:44px; margin:0 0 10px; padding:6px 15px;
+  border:1px solid var(--mwb-glass-border); border-radius:14px; background:var(--mwb-glass);
+  box-shadow:var(--mwb-glass-shadow); color:var(--mwb-ink); font-family:var(--dt-sans); cursor:pointer;
+}
+.umi-watch-strip>span:first-child {display:inline-flex;align-items:center;gap:7px}
+.umi-watch-strip>svg:last-child {margin-left:auto}
+.umi-board,.umi-drawer {color:var(--mwb-ink);font-family:var(--dt-sans)}
+.umi-board .umi-greeting.page-heading {display:block;align-self:center;min-width:0;margin:0;padding:5px 6px;background:transparent;border:0;box-shadow:none}
+.umi-greeting .umi-energy {color:var(--mwb-iris);font-size:12px;font-weight:550;padding:4px 2px}
+.umi-energy[aria-pressed=true] {text-decoration:underline;text-underline-offset:3px}
+.umi-board .dt-beam .umi-beam-card {display:flex;align-items:stretch;text-align:left;gap:5px;border:1px solid var(--mwb-glass-border);border-radius:var(--mwb-radius);background:var(--mwb-glass);box-shadow:var(--mwb-glass-shadow)}
+.umi-board .umi-beam-card:hover {border-color:#b5a6cc}
+.umi-board .umi-beam-card h2 {display:flex;align-items:center;justify-content:space-between;font-family:var(--dt-serif);font-weight:600;font-size:16px}
+.umi-beam-card .dt-percent small {font-size:.46em;margin-left:2px}
+.umi-caption,.umi-text,.umi-empty,.umi-note,.umi-inspection {color:var(--mwb-muted);font-size:12.5px;line-height:1.55}
+.umi-trend {display:flex;align-items:end;gap:5px;min-width:88px}
+.umi-bar {display:flex;flex:1;flex-direction:column;align-items:center;justify-content:end;min-width:6px;height:52px}
+.umi-bar i {width:100%;max-width:12px;border-radius:3px 3px 0 0;background:#9681bb}
+.umi-bar.missing i {border:1px dotted #a69aaf;background:transparent}
+.umi-bar small {font:10px var(--dt-num);font-variant-numeric:tabular-nums;color:var(--mwb-muted);margin-top:2px}
+.umi-states {display:flex;flex-wrap:wrap;gap:5px}
+.umi-states .mwb-status-pill,.umi-inspection .mwb-status-pill {display:inline-flex;align-items:center;min-width:0;gap:4px;padding:3px 7px;font-size:11.5px}
+.umi-states i {width:5px;height:5px;flex:none;border-radius:50%;background:currentColor}
+.mwb-status-pill.is-quiet {color:#63577a;background:#f0ecf5}
+.umi-rolebar {display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:none;padding:4px 8px 4px 4px;border:1px solid var(--mwb-glass-border);border-radius:14px;background:var(--mwb-glass)}
+.umi-rolebar nav,.umi-choice {display:flex;gap:4px;align-items:stretch}
+.umi-rolebar nav button,.umi-choice button {padding:6px 13px;min-height:36px;border:1px solid transparent;border-radius:9px;font:500 13px var(--dt-sans);background:transparent;color:#5d536a;cursor:pointer}
+.umi-rolebar nav button[aria-pressed=true],.umi-choice button[aria-pressed=true] {background:#eee8f6;border-color:#dcd1ed;color:#564293;font-weight:650}
+.umi-boundary {display:inline-flex;align-items:center;gap:5px;padding:6px 8px;font-size:12px!important;color:var(--mwb-iris)!important}
+.umi-board .umi-columns {align-items:start;flex:1;min-height:0}
+.umi-col {display:grid;min-width:0;gap:15px;align-content:start}
+.umi-board .umi-card {padding:0;border-radius:var(--mwb-radius);background:var(--mwb-glass);box-shadow:var(--mwb-glass-shadow)}
+.umi-card>.dt-heading {display:flex;gap:6px;justify-content:space-between;align-items:center;padding:16px 16px 4px}
+.umi-card .dt-heading button {color:var(--mwb-iris);font-size:12px}
+.umi-card-body {padding:5px 14px 12px;min-width:0}
+.umi-board .umi-empty {padding:12px 2px;color:var(--mwb-muted)}
+.umi-board .umi-row,.umi-drawer .umi-row {width:100%;display:flex;align-items:center;gap:9px;min-height:55px;position:relative;text-align:left;padding:7px 3px 7px 13px;border:0;border-top:1px solid #ece7f3;border-radius:0;color:inherit;text-decoration:none;background:transparent}
+.umi-row:first-child {border-top-color:transparent}
+.umi-row::before {content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--tone-bar)}
+.umi-board .umi-row:hover,.umi-drawer .umi-row:hover {background:#f5f1fa;border-radius:7px}
+.umi-row .mwb-row-copy {min-width:0;flex:1}
+.umi-row .mwb-row-copy strong {display:block;font-size:14px;line-height:1.4;font-weight:560;overflow-wrap:anywhere}
+.umi-row .mwb-row-meta,.umi-due {font-size:11.5px;color:var(--mwb-muted);line-height:1.35}
+.umi-row>svg {flex:none;color:#9688a8}
+.umi-due {max-width:82px;text-align:right}
+.umi-due.overdue {color:var(--mwb-rose)}
+.umi-overdue {--tone-bar:var(--mwb-rose)}
+.umi-today-due {--tone-bar:#b28641}
+.umi-icon {display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--tone-bg);color:var(--tone-fg)}
+.umi-role-card .umi-card-body {display:grid;gap:9px;padding:12px 16px 18px}
+.umi-board .umi-lead {font-family:var(--dt-serif);font-size:clamp(17px,1.45vw,22px);line-height:1.5;color:var(--mwb-ink)}
+.umi-board .umi-primary,.umi-drawer .mwb-btn-primary {width:fit-content;min-height:40px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 13px;background:linear-gradient(145deg,#6d55b5,#5e46a3);color:white;font:550 13px var(--dt-sans)}
+.umi-primary {margin-top:3px}
+.umi-drawer.mwb-drawer {width:min(560px,calc(100vw - 36px));color:var(--mwb-ink)}
+.umi-drawer[open] {animation:umi-slide .18s ease-out}
+@keyframes umi-slide {from {transform:translateX(18px);opacity:.45} to {transform:translateX(0);opacity:1}}
+.umi-drawer>header {flex:none;display:flex;align-items:center;justify-content:space-between}
+.umi-drawer :is(h2,h3,h4) {font-family:var(--dt-serif);font-weight:600;line-height:1.4;margin:0}
+.umi-drawer h2 {font-size:20px}
+.umi-drawer h3 {font-size:17px}
+.umi-drawer p {margin:0;line-height:1.55;overflow-wrap:anywhere}
+.umi-drawer>header button {width:44px;height:44px;flex:none;display:grid;place-items:center}
+.umi-drawer .dt-drawer-scroll {display:grid;gap:14px;padding:17px 20px 22px;align-content:start}
+.umi-drawer :is(input,select,textarea,button) {font-family:var(--dt-sans);max-width:100%}
+.umi-drawer :is(input[type=number],input[type=date],input[inputmode=decimal],time),.umi-board time,.umi-board .dt-percent,.umi-metrics dd,.umi-board .mwb-num {font-family:var(--dt-num);font-variant-numeric:tabular-nums}
+.umi-panel-form,.umi-field,.umi-drawer form,.umi-layer-list {display:grid;gap:12px;min-width:0}
+.umi-drawer :is(.umi-field,.mwb-field),.umi-drawer form label:not(.umi-toggle) {display:grid;gap:5px;min-width:0;font-size:13px;color:#53495f}
+.umi-drawer :is(textarea,select,input:not([type=checkbox]):not([type=radio])) {border:1px solid #d5cce4;border-radius:9px;min-height:42px;width:100%;min-width:0;padding:8px 10px;background:#fff;color:var(--mwb-ink);font-size:14px}
+.umi-drawer textarea {min-height:76px;resize:vertical}
+.umi-actions {display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.umi-drawer button:not(.umi-row):not(.icon-button),.umi-drawer .dt-btn {cursor:pointer;padding:7px 12px;min-height:40px;border-radius:9px}
+.umi-drawer button:disabled {cursor:default;opacity:.5}
+.umi-drawer .mwb-btn-secondary,.umi-drawer .dt-btn {background:var(--mwb-glass-strong);border:1px solid var(--mwb-glass-border);color:var(--mwb-ink)}
+.umi-drawer :is(fieldset,section,dl) {min-width:0}
+.umi-drawer fieldset {display:grid;gap:10px;border:1px solid var(--mwb-glass-border);border-radius:12px;padding:12px}
+.umi-drawer pre,.umi-md {font:14px/1.7 var(--dt-sans);white-space:pre-wrap;overflow-wrap:anywhere;color:#443c50;padding:12px;border-radius:10px;background:#f3eff8;max-width:100%;margin:0}
+.umi-inspection,.umi-toggle {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.umi-toggle {padding:10px 0;border-bottom:1px solid var(--mwb-glass-border)}
+.umi-toggle input {width:20px;height:20px;accent-color:var(--mwb-iris)}
+.umi-metrics {margin:0}
+.umi-metrics>div {display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid var(--mwb-glass-border);padding:9px 0}
+.umi-metrics dt {font-weight:560}
+.umi-metrics dt small {display:block;color:var(--mwb-muted);font:12px/1.5 var(--dt-sans)}
+.umi-metrics dd {margin:0;text-align:right;font-size:14px}
+.umi-layer-list>section {padding:12px 15px;background:var(--mwb-glass);border:1px solid var(--mwb-glass-border);border-radius:14px}
+.umi-layer-list h3 {margin:6px 0}
+.umi-layer-list p {font-size:13px}
+@media(min-width:1024px) {
+  .today-shell .umi-board.daily-board {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .today-shell .umi-columns {grid-template-rows:auto}
+}
+@media(max-width:1023px) {
+  .app-shell .umi-watch-strip {gap:6px;padding:5px 8px;flex-wrap:wrap}
+  .umi-watch-strip .umi-states {gap:3px}
+  .umi-board .umi-beam {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .umi-beam .dt-stat-content {flex-wrap:wrap;gap:2px}
+  .umi-beam .umi-trend {max-width:130px}
+  .umi-rolebar {display:block;padding:3px 4px}
+  .umi-rolebar nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .umi-rolebar nav button {padding:4px 2px;font-size:12px}
+  .umi-rolebar .umi-boundary {margin-top:1px}
+  .umi-drawer.mwb-drawer {width:calc(100% - 16px);margin:auto auto calc(68px + env(safe-area-inset-bottom));max-height:calc(100dvh - 88px - env(safe-area-inset-bottom))}
+  .umi-board .umi-col {width:100%;gap:12px}
+  .umi-drawer .dt-drawer-scroll {padding:14px}
+  .app-shell.r3[data-page] .bottom-nav {grid-template-columns:repeat(auto-fit,minmax(0,1fr));}
+  .app-shell.r3[data-page] .bottom-nav button {min-width:0;padding-inline:2px}
+  .app-shell.r3:is([data-page="/umi"],[data-page="/today"],[data-page="/knowledge"]) :where(button,a[href],[role=button],select):not([hidden]) {min-height:44px}
+  .app-shell.r3 .umi-drawer :where(button,select,input:not([type=checkbox]),textarea),.app-shell.r3 .umi-rolebar button,.app-shell.r3 .umi-board .umi-primary {min-height:44px}
+  .umi-drawer .umi-actions>* {min-width:0}
+}
+@media(max-width:767px) {
+  .app-shell.p011.r3:is([data-page="/today"],[data-page="/umi"],[data-page="/knowledge"]) .main-shell>.topbar {
+    display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;
+    box-sizing:border-box;height:64px;min-height:64px;max-height:64px;padding:0 9px;gap:4px;
+  }
+  .app-shell.p011.r3:is([data-page="/today"],[data-page="/umi"],[data-page="/knowledge"]) .topbar {
+    .breadcrumb {display:flex;flex:1 1 auto;min-width:0;gap:3px;align-items:center;flex-wrap:nowrap}
+    .location-scope,.location-divider,.toolbar-wide {display:none}
+    .breadcrumb .location-page {display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .top-actions {display:flex;flex:0 0 auto;align-items:center;flex-wrap:nowrap;gap:2px}
+    .top-actions button,.nav-toggle {min-width:44px;min-height:44px;flex:none;white-space:nowrap;padding-inline:6px}
+    .top-actions .quick-trigger {gap:2px;font-size:13px}
+  }
+}
+@media(prefers-reduced-motion:reduce){.umi-drawer[open]{animation:none}}
+.umi-reader-toggle {display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;text-align:left;padding:0;background:transparent;border:0;color:inherit;cursor:pointer}
+.umi-reader-toggle strong {font:inherit;font-weight:650;overflow-wrap:anywhere}
+.umi-reader-toggle small {white-space:nowrap;color:var(--ink-muted,#635d70)}
+.umi-reader .umi-note-original {margin:12px 0;padding:12px;border-inline-start:3px solid var(--tone-umi,#9183ab);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;max-height:48vh;overflow:auto}
+.umi-privacy-audit dd {overflow-wrap:anywhere;line-height:1.45;font-size:.9rem}

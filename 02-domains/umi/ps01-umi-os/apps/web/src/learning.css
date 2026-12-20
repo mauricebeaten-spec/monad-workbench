@@ -1,0 +1,63 @@
+.learning-workspace {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border: 1px solid #d6ded9;
+    border-radius: .65rem;
+    background: #fafcfb;
+    color: #27352e;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.learning-workspace .learning-heading, .learning-workspace .learning-heading h2,
+.learning-workspace .learning-buttons, .learning-workspace .learning-list li, .learning-workspace .learning-version {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem;
+}
+.learning-workspace .learning-heading { justify-content: space-between; }
+.learning-workspace :is(h2,h3,h4,h5) { margin: .25rem 0; }
+.learning-workspace :is(h4,legend) { font-weight: 650; }
+.learning-workspace .learning-content, .learning-workspace .learning-fields, .learning-workspace .learning-picker-content,
+.learning-workspace .learning-tasks, .learning-workspace .learning-proposal {
+    min-width: 0; display: grid; gap: .65rem;
+}
+.learning-workspace .learning-content { margin-top: .75rem; }
+.learning-workspace :is(form,article,fieldset,section) { min-width: 0; }
+.learning-workspace fieldset { border: 0; padding: 0; margin: 0; }
+.learning-workspace .learning-picker { border-left: 2px solid #d3dfd7; padding: .25rem 0 .25rem .75rem; }
+.learning-workspace label { display: grid; align-items: start; gap: .3rem; }
+.learning-workspace :is(input,select,textarea) { width: 100%; max-width: 37rem; min-width: 0; font: inherit; }
+.learning-workspace textarea { resize: vertical; }
+.learning-workspace :is(button,input,select) { min-height: 2.75rem; }
+.learning-workspace button { justify-self: start; white-space: normal; text-align: start; }
+.learning-workspace [aria-pressed="true"], .learning-workspace [aria-current="page"] { font-weight: 700; }
+.learning-workspace :is(p,ul,ol,dl) { margin-block: .3rem; }
+.learning-workspace :is(ul,ol) { padding-inline-start: 1.25rem; }
+.learning-workspace .learning-list { list-style: none; padding: 0; }
+.learning-workspace .learning-muted, .learning-workspace small, .learning-workspace .learning-values dt { color: #53665b; }
+.learning-workspace .learning-columns {
+    display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12.5rem),1fr)); gap: .6rem;
+}
+.learning-workspace .learning-column { padding: .7rem; border: 1px solid #d8e0da; border-top-width: 3px; border-radius: .35rem; background: #fafcfb; }
+.learning-workspace .origin-COURSE_SOURCE { border-top-color: #70869d; }
+.learning-workspace .origin-PERSONAL_UNDERSTANDING { border-top-color: #67816f; }
+.learning-workspace .origin-AI_EXTENSION { border-top-color: #9275a0; }
+.learning-workspace .learning-column details { margin-top: .65rem; }
+.learning-workspace summary { cursor: pointer; }
+.learning-workspace .learning-values { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .45rem 1rem; }
+.learning-workspace .learning-values dd { margin: 0; }
+.learning-workspace :is(.learning-prose,.learning-values dd,.learning-link-text,blockquote) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.learning-workspace blockquote { margin: .35rem 0; padding-left: .65rem; border-left: 2px solid #8ba092; }
+.learning-workspace .learning-source, .learning-workspace .learning-fake, .learning-workspace .learning-proposal {
+    padding: .75rem; border: 1px solid #d8dfdb; border-radius: .4rem; background: #f8faf8;
+}
+.learning-workspace .learning-fake > :is(label,button), .learning-workspace .learning-proposal { margin-top: .55rem; }
+.learning-workspace .learning-version { align-items: end; }
+.learning-workspace .learning-version input { max-width: 6rem; }
+.learning-workspace .learning-pending, .learning-workspace .learning-conflict {
+    border-left: 3px solid #a67439; padding: .45rem .75rem; background: #fcf7ed;
+}
+@media (max-width: 600px) {
+    .learning-workspace, .knowledge .learning-workspace :is(form,article) { padding: .65rem; }
+    .learning-workspace .learning-columns { grid-template-columns: 1fr; }
+    .learning-workspace .learning-values { grid-template-columns: minmax(0,1fr); gap: .1rem; }
+    .learning-workspace .learning-values dd { margin-bottom: .45rem; }
+}

@@ -1,0 +1,126 @@
+{
+  "verified_on": "2026-09-12",
+  "currency": "CNY",
+  "pricing_assumptions": [
+    "Beijing list prices; no coupons, free credits or cache discount",
+    "Search response tokens included in model totals",
+    "All billed output tokens, including billable reasoning, counted",
+    "Storage, domain, monitoring are budget assumptions, not provider price quotes"
+  ],
+  "fixed": {
+    "server": "65",
+    "storage_backup_allowance": "20",
+    "domain_amortization": "8",
+    "monitoring_notification_allowance": "7"
+  },
+  "scenarios": {
+    "normal": {
+      "AI_FAST": {
+        "input_tokens": 20000000,
+        "output_tokens": 3000000
+      },
+      "AI_STANDARD": {
+        "input_tokens": 3000000,
+        "output_tokens": 600000
+      },
+      "AI_REASONING": {
+        "input_tokens": 300000,
+        "output_tokens": 100000
+      },
+      "AI_MULTIMODAL_HIGH": {
+        "input_tokens": 100000,
+        "output_tokens": 50000
+      },
+      "AI_OCR": {
+        "input_tokens": 1000000,
+        "output_tokens": 200000
+      },
+      "AI_ASR": {
+        "audio_seconds": 36000
+      },
+      "AI_EMBEDDING": {
+        "input_tokens": 5000000,
+        "output_tokens": 0
+      },
+      "AI_RERANK": {
+        "input_tokens": 3000000,
+        "output_tokens": 0
+      },
+      "WEB_SEARCH": {
+        "requests": 1000
+      }
+    },
+    "light": {
+      "AI_FAST": {
+        "input_tokens": 6000000,
+        "output_tokens": 900000
+      },
+      "AI_STANDARD": {
+        "input_tokens": 900000,
+        "output_tokens": 180000
+      },
+      "AI_REASONING": {
+        "input_tokens": 90000,
+        "output_tokens": 30000
+      },
+      "AI_MULTIMODAL_HIGH": {
+        "input_tokens": 30000,
+        "output_tokens": 15000
+      },
+      "AI_OCR": {
+        "input_tokens": 300000,
+        "output_tokens": 60000
+      },
+      "AI_ASR": {
+        "audio_seconds": 10800
+      },
+      "AI_EMBEDDING": {
+        "input_tokens": 1500000,
+        "output_tokens": 0
+      },
+      "AI_RERANK": {
+        "input_tokens": 900000,
+        "output_tokens": 0
+      },
+      "WEB_SEARCH": {
+        "requests": 300
+      }
+    },
+    "heavy": {
+      "AI_FAST": {
+        "input_tokens": 60000000,
+        "output_tokens": 9000000
+      },
+      "AI_STANDARD": {
+        "input_tokens": 9000000,
+        "output_tokens": 1800000
+      },
+      "AI_REASONING": {
+        "input_tokens": 1200000,
+        "output_tokens": 400000
+      },
+      "AI_MULTIMODAL_HIGH": {
+        "input_tokens": 400000,
+        "output_tokens": 200000
+      },
+      "AI_OCR": {
+        "input_tokens": 3000000,
+        "output_tokens": 600000
+      },
+      "AI_ASR": {
+        "audio_seconds": 108000
+      },
+      "AI_EMBEDDING": {
+        "input_tokens": 15000000,
+        "output_tokens": 0
+      },
+      "AI_RERANK": {
+        "input_tokens": 9000000,
+        "output_tokens": 0
+      },
+      "WEB_SEARCH": {
+        "requests": 3000
+      }
+    }
+  }
+}

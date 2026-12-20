@@ -1,0 +1,10 @@
+.backup-status { width: min(46rem, calc(100% - 2.5rem)); margin: clamp(2rem, 8vh, 6rem) auto; color: #27242b; }
+.backup-status h1 { font-size: clamp(1.55rem, 4vw, 2.1rem); margin: 0 0 1.4rem; font-weight: 650; }
+.backup-status section { background: white; border: 1px solid #e4dfea; border-radius: 12px; padding: .4rem 1.4rem; }
+.backup-status dl { margin: 0; }
+.backup-status dl div { display: grid; grid-template-columns: minmax(8rem, 35%) 1fr; gap: .5rem; padding: 1.1rem 0; }
+.backup-status dl div + div { border-top: 1px solid #eeeaf0; }
+.backup-status dt { color: #625c69; }
+.backup-status dd { margin: 0; font-weight: 550; }
+.backup-status p { padding: .55rem 0; line-height: 1.65; }
+@media (max-width: 520px) { .backup-status dl div { grid-template-columns: 1fr; } }

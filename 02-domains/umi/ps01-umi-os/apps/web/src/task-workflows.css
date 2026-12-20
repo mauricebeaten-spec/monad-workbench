@@ -1,0 +1,48 @@
+.flow-tools,.flow-choices,.flow-badges,.flow-split,.flow-repeat-fields {display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0}
+.flow-tools {margin-block:3px}
+.action-list-divider {padding:12px 10px 5px;border-top:1px solid #d8d2df;color:#61586a;font-weight:600}
+.flow-repeat-fields input[type=date] {min-width:0;max-width:100%;box-sizing:border-box}
+.flow-tools .flow-button,.flow-split .flow-button,.flow-choices button {font:inherit;font-size:.8rem;line-height:1.25;min-height:28px;padding:3px 8px;border:1px solid #d8d2df;border-radius:8px;background:#fff;color:#50405f;cursor:pointer}
+.flow-choices button[aria-pressed=true],.focus-star[aria-pressed=true] {background:#f2ebfc;color:#65428b;border-color:#b997d0}
+.flow-tools button:disabled,.flow-split button:disabled {opacity:.55}
+.flow-badges .flow-state,.flow-repeat {display:inline-block;width:fit-content;font-size:.74rem;line-height:1.4;padding:1px 7px;border-radius:9px;background:#f2edf6;color:#5f4870}
+.flow-state.state-waiting {background:#fff0d8;color:#73541c}.flow-state.state-done {background:#e5f2e7;color:#32614a}
+.flow-error {color:#96394b;flex-basis:100%;font-size:.85rem;overflow-wrap:anywhere}
+.flow-wait {padding:16px;display:grid;gap:14px}.flow-wait label,.flow-wait fieldset {display:grid;gap:6px;min-width:0}
+.flow-wait fieldset {border:0;padding:0}.flow-wait input,.flow-split input {max-width:100%;min-width:0;font:inherit;border:1px solid #cbc1d4;border-radius:6px;padding:6px 8px}.flow-split input {flex:1 1 9rem}
+.flow-wait footer {display:flex;justify-content:flex-end;gap:8px}.flow-repeat-fields label {flex:1 1 9rem}
+.flow-split {min-width:0}
+.app-shell .flow-project-count {display:inline-block;width:fit-content;padding:1px 7px;border-radius:6px;font-size:.76rem;color:#65586b}
+.app-shell .flow-project-count.empty {background:#fff1d6;color:#86510c}
+.action-row>.flow-row-controls {display:grid;gap:3px;min-width:0;max-width:48%}
+.dt-focus-title {font-size:.79rem;color:#65428b;padding-block:5px;font-weight:600}
+.dt-inline:has(.flow-handoff-check) {flex-wrap:wrap}
+.dt-inline:has(.flow-handoff-check)>input {flex-basis:100%}
+.flow-handoff-check {display:inline-flex;align-items:center;gap:4px;font-size:.78rem}
+.dt-inline .flow-handoff-check input {flex:none}
+@media(max-width:767px){.flow-tools .flow-button,.flow-split .flow-button,.flow-choices button {min-height:44px;min-width:44px}
+ .action-row:has(.flow-row-controls){flex-wrap:wrap}.action-row>.flow-row-controls {width:100%;max-width:100%}.flow-wait footer {flex-wrap:wrap}}
+
+.flow-repeat-hint{flex:1 0 100%;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;color:#574768;font-size:.88rem}
+
+.project-context .project-task-list {list-style:none; padding:0; margin:0; min-width:0}
+.project-task-row {display:grid; grid-template-columns:2rem minmax(0,1fr) auto; align-items:center; gap:.25rem; border-bottom:1px solid var(--mwb-line,#e6e0e9)}
+.project-task-row small {color:var(--mwb-muted,#655d68); font-size:.77rem}
+.project-task-meta {display:flex; align-items:center; gap:.35rem}
+.app-shell .project-task-reopen {padding:.15rem .35rem; min-height:2rem; font:inherit; font-size:.8rem; color:var(--mwb-iris,#695378); background:transparent; border:0; cursor:pointer}
+.app-shell .project-task-row .project-task-title {min-width:0; padding:.3rem .15rem; text-align:start; overflow-wrap:anywhere; color:inherit; border:0; background:transparent; cursor:pointer}
+.app-shell .project-task-row .project-task-title:hover {color:var(--mwb-iris,#695378); text-decoration:underline}
+.app-shell .project-task-row .project-task-check,.project-task-marker {display:grid; place-items:center; margin:0; padding:0; min-height:2.25rem}
+.app-shell .project-task-row .project-task-check {cursor:pointer}
+.app-shell .project-task-check input[type=checkbox] {appearance:none; width:1.1rem; height:1.1rem; min-height:0; margin:0; padding:0; border:1.5px solid currentColor; border-radius:50%; color:var(--mwb-muted,#655d68); background:transparent; cursor:inherit}
+.app-shell .project-task-check input:focus-visible {outline:2px solid var(--mwb-iris,#695378); outline-offset:3px}
+.app-shell .project-task-check input:disabled,.app-shell .project-task-reopen:disabled {opacity:.55; cursor:default}
+.project-done-tasks {margin:.4rem 0}
+.project-done-tasks summary {color:var(--mwb-muted,#655d68); font-size:.86rem; padding:.35rem 0; cursor:pointer}
+.app-shell .project-done-tasks .project-task-title {color:var(--mwb-muted,#655d68)}
+@media(max-width:767px){
+ .project-task-row {grid-template-columns:44px minmax(0,1fr) auto}
+ .app-shell .project-task-row .project-task-check,.app-shell .project-task-row .project-task-title,.project-done-tasks summary,.app-shell .project-task-reopen {min-height:44px}
+ .app-shell .project-task-reopen {min-width:44px}
+ .project-done-tasks summary {align-content:center}
+}

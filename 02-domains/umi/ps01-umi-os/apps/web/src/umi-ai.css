@@ -1,0 +1,22 @@
+.umi-ai-section,.umi-vault-results {display:grid;gap:12px;min-width:0}
+.umi-drawer .umi-panel-form fieldset legend label {display:inline-flex;align-items:center;gap:.5rem;min-height:32px}
+.umi-drawer .umi-panel-form fieldset legend input[type=checkbox] {width:17px;height:17px;min-height:17px;margin:0;accent-color:var(--mwb-accent,#69538f)}
+.umi-ai-section dd,.umi-ai-section h4,.umi-vault-results h3,.umi-vault-results p {overflow-wrap:anywhere}
+.umi-ai-section .mwb-kv-grid {margin:0}
+.umi-ai-section .mwb-kv-grid dd {margin-inline-start:0}
+.umi-model-pill {display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+.umi-drawer .umi-model-pill label {display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;color:#4d415e;font-size:12px}
+.umi-drawer .umi-model-pill select {width:auto;max-width:100%;border-radius:16px;color:#493668}
+.umi-model-pill small,.umi-model-badge {font:12px/1.6 var(--dt-sans);color:#574267;overflow-wrap:anywhere}
+.umi-model-badge {display:block;margin-block:4px 8px}
+.umi-ai-section .mwb-brief-card,.umi-vault-results .mwb-brief-card {display:grid;gap:5px}
+.umi-vault-results .mwb-status-pill {justify-self:start}
+.umi-ai-section details>summary {cursor:pointer;padding:8px 0;color:#4e4161}
+.umi-ai-history {list-style:none;padding:0;margin:0}
+.umi-ai-history li {display:grid;gap:4px;padding:9px 0;border-top:1px solid #e1dbe7;overflow-wrap:anywhere}
+.umi-ai-history small {color:#574966}
+.umi-drawer .umi-ai-section .mwb-decision-bar {position:sticky;bottom:0;align-self:end;z-index:1;background:#f8f6fb;padding:8px;flex-wrap:wrap}
+@media(max-width:500px) {
+  .umi-drawer .umi-model-pill label {display:grid;grid-template-columns:minmax(0,1fr)}
+  .umi-drawer .umi-model-pill select {width:100%}
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#6D55B5"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="manifest" href="/manifest.webmanifest"/>
+  <title>Monad Workbench</title>
+  <style>
+    /* The document stays usable even if the browser rejects an incomplete update. */
+    @keyframes mwb-help { from { visibility:hidden } to { visibility:visible } }
+    #mwb-opening { position:fixed; inset:0; display:grid; place-items:center; overflow:auto;
+      background:#f8f7fb; color:#302942; font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;
+      animation:mwb-help 0s 2s backwards }
+    #mwb-opening section { width:min(24rem,84vw); margin:auto; padding-block:2rem }
+    #mwb-opening strong { font:600 26px/1.25 "Sitka Display",Georgia,serif }
+    #mwb-opening span { color:#654caf; font-size:1.3em; padding-right:.35em }
+    #mwb-opening p { margin:1rem 0 1.35rem; color:#554f67 }
+  </style>
+</head>
+<body>
+  <div id="root"><div id="mwb-opening">
+    <section>
+      <strong lang="en"><span aria-hidden="true">m.</span>Monad Workbench</strong>
+      <p role="status">工作台正在加载。若长时间没有响应，请检查本机服务后重新打开。</p>
+    </section>
+  </div></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

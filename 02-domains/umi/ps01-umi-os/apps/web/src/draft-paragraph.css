@@ -1,0 +1,20 @@
+.draft-paragraph { min-width: 0; margin-block: .2rem .5rem; }
+.draft-source {
+    display: block;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    padding: .3rem .5rem;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.draft-source:hover, .draft-source[aria-pressed="true"] {
+    border-color: currentColor;
+    background: var(--surface-muted, #f1f5f9);
+}
+.draft-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .35rem .65rem; }
+.draft-notice { flex-basis: 100%; margin: 0; }

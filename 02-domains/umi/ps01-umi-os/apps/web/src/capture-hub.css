@@ -1,0 +1,83 @@
+.app-shell.r3 dialog[open]:has(>.capture-hub) {
+  --ink:#292531; --iris:#61489e;
+  display:flex; flex-direction:column; width:min(620px,calc(100vw - 32px));
+  height:fit-content; min-height:0; max-height:calc(100dvh - 32px);
+  inset:0; margin:auto; padding:0;
+  border:1px solid #dad4e3; border-radius:20px;
+  background:#faf9fd; overflow:hidden;
+  box-shadow:0 28px 96px #23173532,0 6px 24px #23173512;
+}
+.app-shell.r3 dialog[open]:has(>.capture-hub)>header {
+  flex:none; min-height:60px; display:flex; align-items:center; justify-content:space-between;
+  padding:8px 18px 8px 23px; background:transparent; border-bottom:0;
+}
+.app-shell.r3 dialog[open]:has(>.capture-hub)>header h2 {margin:0; font-size:22px}
+.capture-hub {
+  --iris:#60469f; --ink:#282335;
+  min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+}
+.capture-modes {
+  display:flex; align-items:center; gap:24px; margin:0 22px 0 22px;
+  border-bottom:1px solid #ded9e8;
+}
+.capture-modes button {
+  position:relative; margin:0; padding:0 2px 3px; min-height:44px; font:inherit; font-weight:500; font-size:14px;
+  border:0; background:none; border-radius:0; color:#726c7d;
+}
+.capture-modes button[aria-pressed=true] {color:#553d90; font-weight:650}
+.capture-modes button[aria-pressed=true]::after {
+  position:absolute; content:""; height:2px; border-radius:2px; bottom:-1px; left:0; right:0; background:currentColor;
+}
+.capture-input {padding:16px 22px 20px}
+.capture-input .dt-capture {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:0; padding:14px;
+  border:1px solid #d8d1e4; border-radius:14px; background:white;
+}
+.app-shell.r3 .capture-input .cap-entry .dt-capture-source textarea:focus-visible {box-shadow:none;outline:0;border:0}
+.capture-input .dt-capture:focus-within {
+  border-color:#8165b7; box-shadow:0 0 0 3px #6d55b51a;
+}
+.capture-input .dt-capture-source {min-width:0; align-items:start}
+.app-shell.r3 .capture-input .cap-entry .dt-capture-source textarea {
+  margin:0; padding:2px; min-width:0; min-height:88px; max-height:168px; box-shadow:none; outline:0;
+  font-size:16px; line-height:1.6; border:none; background:none;
+}
+.app-shell.r3 .capture-input .dt-capture-source select {max-width:38%; min-width:0; min-height:44px}
+.capture-input .dt-capture-actions {display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.capture-input .dt-capture-actions :is(button,select) {
+  display:inline-flex; justify-content:center; align-items:center; gap:4px;
+  min-width:0; min-height:44px; padding:5px 12px; border-radius:10px; font:inherit; font-size:14px;
+  color:#564a68; border:1px solid #ded8e9; background:#fff; touch-action:manipulation;
+}
+.app-shell.r3 .capture-input .dt-capture-actions .dt-direct-target {margin-left:auto; width:auto; min-width:98px; max-width:34%; padding-inline:8px}
+.capture-input .dt-capture-actions .dt-mic {touch-action:none; user-select:none}
+.capture-input .dt-capture-actions .dt-mic[aria-pressed=true] {color:#993547; background:#fff4f3}
+.capture-input .dt-capture-actions .dt-add-direct {font-weight:600; background:#6147a1; border-color:#6147a1; color:#fff}
+.capture-input .dt-capture-actions .dt-add-direct:enabled:hover {background:#4c3486}
+.capture-input .cap-entry .cap-clear {min-width:44px; min-height:44px; border:0; font-size:20px; line-height:1; color:#6e6778; background:transparent}
+.capture-target {display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:space-between; margin:12px 2px 0; color:#655e70; font-size:12px}
+.capture-input .dt-capture-notice {position:static; transform:none; margin-top:10px; max-width:none}
+.capture-hub [data-panel=manual]>.cap-warning {margin:12px 12px 0 22px}
+.learning-history-disclosure {margin-block:12px}
+.learning-history-disclosure summary {cursor:pointer}
+@media(max-width:560px){
+ .app-shell.r3 dialog[open]:has(>.capture-hub) {
+   max-width:calc(100% - 20px); width:calc(100% - 20px); max-height:calc(100dvh - 24px);
+   border-radius:18px;
+ }
+ .app-shell.r3 dialog[open]:has(>.capture-hub)>header {padding:6px 12px 0 16px; min-height:48px}
+ .capture-hub {scrollbar-gutter:auto}
+ .capture-modes {margin-inline:16px}
+ .capture-input {padding:12px 14px 16px}
+ .capture-input .dt-capture {padding:10px}
+ .capture-input .dt-capture-actions:not(.cap-voice) {display:grid; grid-template-columns:1fr 1fr}
+ .capture-input .dt-capture-actions :is(button,select) {font-size:14px; padding-inline:6px}
+ .app-shell.r3 .capture-input .dt-capture-actions .dt-direct-target {margin:0; max-width:100%; width:100%}
+ .capture-target {font-size:12px; gap:4px}
+}
+@media(max-height:450px){
+ .app-shell.r3 dialog[open]:has(>.capture-hub)>header {min-height:44px; padding-block:0}
+ .capture-modes {margin-bottom:2px}
+ .capture-input {padding-top:6px}
+ .app-shell.r3 .capture-input .cap-entry .dt-capture-source textarea {min-height:48px; max-height:64px}
+}

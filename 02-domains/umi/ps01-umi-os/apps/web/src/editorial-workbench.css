@@ -1,0 +1,522 @@
+/* The daily board and the rest of the workbench share these local typefaces. */
+:root {
+  --dt-serif: "Sitka Display","Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","Noto Serif CJK SC",Georgia,serif;
+  --dt-sans: "Segoe UI Variable Text","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --dt-num: "Sitka Display","Palatino Linotype","Iowan Old Style",Georgia,"Noto Serif SC",serif;
+  --mwb-ink: #25202e;
+  --mwb-muted: #67616f;
+  --mwb-iris: #664eb2;
+  --mwb-glass: linear-gradient(135deg,#fffffff0,#faf8ffd9);
+  --mwb-glass-strong: linear-gradient(145deg,#fffffffa,#fcfbffeb);
+  --mwb-glass-border: rgb(151 136 176 / 22%);
+  --mwb-glass-shadow: inset 0 1px 0 #fff, 0 6px 22px rgb(68 48 97 / 4.5%);
+  --mwb-radius: 18px;
+  --mwb-canvas: radial-gradient(ellipse at 78% 13%,#eeebf7 0,transparent 44%),
+                radial-gradient(ellipse at 30% 73%,#f5f0f2 0,transparent 57%),#fafafc;
+  --accent: var(--mwb-iris);
+  --muted: var(--mwb-muted);
+  --border: var(--mwb-glass-border);
+  font-family: var(--dt-sans);
+  color: var(--mwb-ink);
+}
+
+body,
+.app-shell.r3,
+main.login {
+  font-family: var(--dt-sans);
+  color: var(--mwb-ink);
+  background: var(--mwb-canvas);
+}
+
+.app-shell.r3 .sidebar {
+  background: linear-gradient(180deg,#f3effbe8,#eee9f8eb);
+  border-right: 1px solid rgb(151 136 176 / 20%);
+  box-shadow: inset -1px 0 0 #ffffff75;
+}
+.app-shell .sidebar-brand strong,
+.login .login-brand > span {
+  font-family: var(--dt-serif);
+  font-weight: 560;
+  letter-spacing: -.025em;
+  color: var(--mwb-ink);
+}
+.app-shell .brand-mark,
+.login .brand-mark {
+  font-family: var(--dt-num);
+  color: var(--mwb-iris);
+  background: linear-gradient(145deg,#faf8ff,#e9e2f4);
+  border: 1px solid var(--mwb-glass-border);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.app-shell .sidebar .scope-switch { color: var(--mwb-muted); font-weight: 500; }
+.app-shell .sidebar :is(.scope-switch select,.search-trigger),
+.app-shell .rail-section .rail-new {
+  color: var(--mwb-ink);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 11px;
+  background: var(--mwb-glass);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.app-shell .sidebar .scope-switch select { font-weight: 500; }
+.app-shell .search-trigger kbd { color: var(--mwb-muted); background: #f3eff9; }
+.app-shell .sidebar nav button,
+.app-shell .sidebar-bottom > button { color: #554c61; font-weight: 460; }
+.app-shell .sidebar nav button:hover,
+.app-shell .sidebar-bottom > button:hover,
+.app-shell .icon-button:hover { background: #eee9f6; }
+.app-shell .sidebar nav button.active,
+.app-shell .sidebar-bottom > button.active {
+  color: #5c43a4;
+  font-weight: 540;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#e7dff7,#dfd5f4);
+  box-shadow: inset 0 1px 0 #ffffff99;
+}
+.app-shell .sidebar-bottom,
+.app-shell .sidebar-bottom .profile { border-color: var(--mwb-glass-border); }
+.app-shell .profile .avatar { color: #644e89; background: #ede8f5; border-color: var(--mwb-glass-border); }
+.app-shell .profile small { color: var(--mwb-muted); }
+.app-shell.r3 .topbar {
+  border-bottom: 1px solid rgb(151 136 176 / 16%);
+  background: rgb(253 252 254 / 78%);
+  backdrop-filter: blur(12px);
+}
+.app-shell .bottom-nav {
+  border-top: 1px solid rgb(151 136 176 / 20%);
+  background: rgb(252 250 255 / 90%);
+  backdrop-filter: blur(14px);
+}
+.app-shell .breadcrumb .location-page { color: var(--mwb-ink); }
+.app-shell .top-search { display: none; }
+@media (max-width: 1199px) {
+  .app-shell .top-actions .top-search { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 40px; padding: 4px; }
+}
+@media (max-width: 560px) {
+  .app-shell .topbar .location { min-width: 0; overflow: hidden; }
+  .app-shell .topbar .top-actions { gap: 3px; flex-shrink: 0; }
+}
+.app-shell .note-pin-badge { display: inline-block; color: var(--mwb-iris); background: #eee8f7; font-size: .72rem; border-radius: 6px; padding: 0 5px; margin-inline: 3px; white-space: nowrap; }
+.app-shell .note-row .row-more { display: flex; align-items: center; }
+.app-shell .note-row .note-pin-button { color: var(--mwb-muted); }
+.app-shell .note-row .note-pin-button[aria-pressed='true'] { color: var(--mwb-iris); background: #eee8f7; }
+.app-shell .note-knowledge-actions { padding: 8px 16px; }
+.app-shell .top-actions .text-button { color: var(--mwb-muted); }
+.app-shell .bottom-nav button { border-radius: 10px; color: var(--mwb-muted); }
+.app-shell .bottom-nav button.selected {
+  color: var(--mwb-iris);
+  background: #f2eef9;
+  font-weight: 600;
+}
+.app-shell .primary,
+.login .primary { background: linear-gradient(145deg,#6d55b5,#5e46a3); color: white; border-radius: 10px; font-weight: 520; }
+.app-shell .primary:not(:disabled):hover,
+.login .primary:not(:disabled):hover { background: linear-gradient(145deg,#644da9,#563d98); }
+.app-shell .secondary,
+.login .secondary {
+  background: var(--mwb-glass-strong);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.app-shell .secondary:not(:disabled):hover,
+.login .secondary:not(:disabled):hover { background: #f5f1fa; }
+.app-shell:not(.today-shell) :is(button,input,select,textarea,summary,a):focus-visible,
+.app-shell :is(.topbar,.sidebar,.bottom-nav,.detail-panel,dialog:not(.dt-drawer)) :focus-visible,
+.login :focus-visible { outline: 2px solid var(--mwb-iris); outline-offset: 2px; }
+
+.app-shell:not(.today-shell) .workspace-main {
+  min-width: 0;
+  max-width: 1024px;
+  padding: 26px clamp(16px,2.15vw,36px) 56px;
+}
+.app-shell.r3 .page-heading { align-items: flex-end; flex-wrap: wrap; gap: 12px 18px; margin-bottom: 20px; }
+.app-shell .page-heading > div { min-width: 0; }
+.app-shell.r3 .page-heading h1,
+.login .login-card h1,
+main.loading h1 {
+  font-family: var(--dt-serif);
+  font-size: clamp(25px,2.1vw,31px);
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: #211d29;
+  overflow-wrap: anywhere;
+}
+.app-shell .page-heading :is(.page-subtitle,.trash-hint) { overflow-wrap: anywhere; }
+.app-shell .page-heading .page-subtitle { color: #6b6379; }
+.app-shell .page-heading .trash-hint { color: var(--mwb-muted); }
+.app-shell .page-heading > .primary { margin: 0; }
+.app-shell:not(.today-shell) .workspace-main :where(h2,h3,h4),
+.app-shell .rail-section h2,
+.app-shell .detail-panel :is(h2,h3,h4),
+.app-shell dialog:not(.dt-drawer) :is(h2,h3,h4) {
+  font-family: var(--dt-serif);
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.38;
+  color: #2d2737;
+}
+.app-shell .rail-section h2 { font-size: 14.5px; }
+.app-shell :is(.list-heading,.section-heading) h2 { font-size: 17.5px; }
+.app-shell .detail-panel > header h2,
+.app-shell dialog:not(.dt-drawer) > header h2 { min-width: 0; overflow-wrap: anywhere; font-size: 20px; }
+.app-shell:not(.today-shell) .workspace-main time,
+.app-shell :is(.detail-panel,.rail-section,dialog:not(.dt-drawer)) time,
+.app-shell :is(.list-heading .count,.action-list-status [role="status"],.rail-count strong),
+.app-shell:not(.today-shell) :is(input[type="date"],input[type="datetime-local"],input[type="number"],input[type="time"]) {
+  font-family: var(--dt-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell.r3 :is(.note-list,.action-list:not(:empty),.empty-notes,.progress-row,.unavailable),
+.app-shell .rail-section {
+  min-width: 0;
+  background: var(--mwb-glass);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: var(--mwb-radius);
+  box-shadow: var(--mwb-glass-shadow);
+}
+.app-shell.r3 :is(.note-list,.action-list:not(:empty)) { padding: 4px 18px; }
+.app-shell .action-list:empty { border: 0; }
+.app-shell.r3 .empty-notes { padding: clamp(26px,4vw,46px) 18px; border: 1px dashed #d8cfe8; }
+.app-shell .empty-notes > svg { color: var(--mwb-iris); }
+.app-shell .empty-notes h3 { font-size: 17.5px; }
+.app-shell .empty-notes p { color: var(--mwb-muted); }
+.app-shell .phase-group .progress-row { padding: 17px 20px; }
+
+/* The tone classes come from the shared Today palette. The bar stays visible
+   when a row gains focus, selection, a check box or a floating overflow menu. */
+.app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 70px;
+  padding: 6px 2px 6px 12px;
+  border: 0;
+  border-bottom: 1px solid #ece7f4;
+  border-radius: 0;
+  background: transparent;
+}
+.app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row):last-child { border-bottom-color: transparent; }
+.app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row)::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tone-bar,#8572be);
+  pointer-events: none;
+  z-index: 1;
+}
+.app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row):hover { background: #f7f4fb; }
+.app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row):is(.is-selected,.is-active) { background: #f1edf8; }
+.app-shell .note-list .note-row:focus-within { box-shadow: none; }
+.app-shell .note-list .note-open,
+.app-shell .action-list .action-row-main {
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  padding: 4px 2px;
+  gap: 10px;
+}
+.app-shell .note-list .note-row-icon { background: #f3f0f8; color: #78668c; }
+.app-shell .action-list .action-kind-icon { display: inline-flex; color: #78668c; margin: 0; }
+.app-shell .note-list .note-copy strong,
+.app-shell .action-list .action-row-copy > strong,
+.app-shell .continue-project h3,
+.app-shell .recent-open strong,
+.app-shell .search-results strong {
+  color: var(--mwb-ink);
+  font-family: var(--dt-sans);
+  font-weight: 480;
+  line-height: 1.5;
+  letter-spacing: .015em;
+}
+.app-shell .note-list .note-copy strong,
+.app-shell .action-list .action-row-copy > strong { font-size: 15px; }
+.app-shell .note-list .note-copy .note-excerpt { color: #6d657a; font-size: 13px; }
+.app-shell .action-row-copy > span { color: var(--mwb-muted); font-size: 13px; }
+.app-shell .note-list .note-meta,
+.app-shell .action-list .action-row-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  color: var(--mwb-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.app-shell .note-list .workspace-tag,
+.app-shell .action-list .workspace-tag,
+.app-shell .action-list .dt-space-pill {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 1px 7px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: 5px;
+  background: var(--tone-bg,#f3effa);
+  color: var(--tone-fg,#5d4a92);
+  font-family: var(--dt-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.app-shell .action-list .trash-select-row.action-row {
+  gap: 4px;
+  min-height: 54px;
+  padding-block: 4px;
+  padding-inline-start: 8px;
+}
+.app-shell .action-list .trash-select-row > .action-row-main { flex: 1 1 0; gap: 6px; padding: 4px 0; min-height: 44px; }
+.app-shell .action-list .trash-select-row .trash-select-date { flex: none; color: var(--mwb-muted); white-space: nowrap; }
+.app-shell .action-list .trash-select-row .action-row-copy > strong { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app-shell .row-more .more-menu {
+  max-width: min(22rem,calc(100vw - 32px));
+  background: var(--mwb-glass-strong);
+  border-color: var(--mwb-glass-border);
+  box-shadow: 0 7px 20px rgb(68 48 97 / 12%);
+}
+.app-shell .more-menu button { background: transparent; }
+.app-shell .more-menu button:hover { background: #f2edf7; }
+
+.app-shell.r3 .notes-toolbar,
+.app-shell.r3 .action-filters {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  background: var(--mwb-glass);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 16px;
+  box-shadow: var(--mwb-glass-shadow);
+}
+.app-shell .notes-toolbar .list-controls { min-width: 0; flex: 1 1 28rem; gap: 10px; }
+.app-shell.r3 .notes-toolbar .list-filter { min-width: 0; }
+.app-shell .notes-toolbar .list-heading { min-width: 0; gap: 4px 9px; }
+.app-shell.r3 .action-filters > label { min-width: 0; flex: 1 1 7.4rem; font-weight: 500; }
+.app-shell.r3 .action-filters > label,
+.app-shell.r3 .list-controls > label { color: #685f77; }
+.app-shell.r3 .action-filters > label:first-child { flex: 1.65 1 12rem; }
+.app-shell .action-filters > label:only-child { max-width: 34rem; }
+.app-shell .action-filters :is(input,select),
+.app-shell .list-controls :is(input,select),
+.app-shell :is(.detail-panel,dialog:not(.dt-drawer)) :is(input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea,select),
+.login .login-card input {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--mwb-ink);
+  background: #ffffffd9;
+  border: 1px solid #ded7eb;
+  border-radius: 10px;
+}
+.app-shell .action-filters :is(input,select),
+.app-shell .list-controls :is(input,select) { min-height: 44px; height: 44px; border-radius: 9px; }
+.app-shell :is(.detail-panel,dialog:not(.dt-drawer)) :is(input,textarea,select):focus-visible,
+.login .login-card input:focus-visible { border-color: #ac99d0; box-shadow: 0 0 0 3px rgb(109 85 181 / 12%); }
+.app-shell :is(.action-toolbar,.p03-toolbar) { gap: 8px 12px; margin-bottom: 14px; }
+.app-shell .action-tabs:empty,
+.app-shell .action-toolbar:has(> .action-tabs:only-child:empty) { display: none; }
+.app-shell .action-toolbar:has(> .action-tabs:empty) > .secondary { margin-inline-start: auto; }
+.app-shell.r3 :is(.action-tabs:not(:empty),.p03-tabs) {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 12px;
+  background: rgb(239 234 249 / 72%);
+  box-shadow: inset 0 1px 3px rgb(68 48 97 / 4%);
+}
+.app-shell.r3 :is(.action-tabs,.p03-tabs) > button {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mwb-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 480;
+}
+.app-shell.r3 :is(.action-tabs,.p03-tabs) > button:is(.active,[aria-selected="true"]) {
+  color: var(--mwb-iris);
+  font-weight: 520;
+  border-radius: 9px;
+  background: #fff;
+  border-color: var(--mwb-glass-border);
+  box-shadow: 0 1px 4px rgb(68 48 97 / 9%);
+}
+.app-shell .action-list-status { color: var(--mwb-muted); }
+.app-shell .bulk-actions { background: #f1ecf7; border: 1px solid var(--mwb-glass-border); border-radius: 10px; }
+
+.app-shell.r3 .context-rail {
+  padding: 22px 16px;
+  border-color: var(--mwb-glass-border);
+  background: linear-gradient(180deg,#fcfbffe0,#f5f1fbd6);
+  backdrop-filter: blur(12px);
+}
+.app-shell :is(.context-rail,.rail-modal) .rail-section {
+  margin: 0 0 12px;
+  padding: 15px 16px;
+  border: 1px solid var(--mwb-glass-border);
+  overflow-wrap: anywhere;
+}
+.app-shell :is(.context-rail,.rail-modal) .rail-section:last-child { margin-bottom: 0; }
+.app-shell .rail-section .rail-scope { color: #5f48a3; background: #f2eef9; }
+.app-shell .rail-section :is(.rail-scope,.rail-new) { border-radius: 12px; }
+.app-shell .rail-section .rail-scope strong { font-weight: 500; }
+.app-shell .rail-section p { color: var(--mwb-muted); }
+.app-shell .rail-section .rail-count { align-items: baseline; border-bottom: 1px solid #eee8f2; padding-bottom: 5px; }
+.app-shell .rail-section .rail-count:last-child { border: 0; padding-bottom: 0; }
+.app-shell .rail-count strong { font-size: 19px; line-height: 1.2; font-weight: 400; color: #6247a5; }
+.app-shell .rail-section .rail-link { text-align: start; color: var(--mwb-iris); }
+.app-shell .rail-section .rail-link > span { min-width: 0; }
+.app-shell .rail-section .rail-link small { display: block; color: var(--mwb-muted); }
+
+.app-shell.r3 .detail-panel,
+.app-shell.r3 dialog:not(.dt-drawer),
+.login .login-card {
+  color: var(--mwb-ink);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: var(--mwb-radius);
+}
+.login .login-card { min-width: 0; background: var(--mwb-glass-strong); box-shadow: var(--mwb-glass-shadow); }
+.app-shell.r3 .detail-panel {
+  background: linear-gradient(145deg,#fdfcfff6,#f5f0fcf4);
+  border-left-color: #d8cfe8;
+  box-shadow: -14px 0 42px rgb(52 36 71 / 10%);
+}
+.app-shell.r3 dialog:not(.dt-drawer) {
+  background: linear-gradient(145deg,#fdfcfff8,#f5f0fcf6);
+  border-color: #d5cce4;
+  box-shadow: 0 22px 70px rgb(52 36 71 / 20%);
+}
+.app-shell .detail-panel,
+.app-shell dialog:not(.dt-drawer) { backdrop-filter: blur(16px); }
+.app-shell dialog:not(.dt-drawer)::backdrop { background: rgb(50 42 62 / 20%); }
+.app-shell .detail-panel > header,
+.app-shell dialog:not(.dt-drawer) > header,
+.app-shell .detail-panel .editor-actions,
+.app-shell dialog:not(.dt-drawer) .editor-actions {
+  background: var(--mwb-glass-strong);
+  backdrop-filter: blur(14px);
+  border-color: var(--mwb-glass-border);
+}
+.app-shell .detail-panel > header > :is(.icon-button,.row-more),
+.app-shell dialog > header > .icon-button { flex: none; }
+.app-shell .detail-panel > header { position: sticky; top: 0; }
+.app-shell .detail-panel .editor-actions { position: sticky; bottom: 0; }
+.app-shell .detail-panel .editor-context,
+.app-shell .settings-content .account-email { color: var(--mwb-muted); overflow-wrap: anywhere; }
+.app-shell .settings-groups { background: #f6f2f9; border-color: var(--mwb-glass-border); }
+.app-shell .settings-groups > button { color: var(--mwb-muted); line-height: 1.45; }
+.app-shell .settings-groups > button.selected { background: #fff; color: var(--mwb-iris); box-shadow: 0 1px 4px rgb(68 48 97 / 10%); }
+.app-shell .settings-content :is(.settings-space,.member-row) { gap: 10px; border-bottom: 1px solid var(--mwb-glass-border); }
+.app-shell .settings-content .setting-actions { flex-wrap: wrap; }
+.app-shell .search-results button { background: var(--mwb-glass); border: 1px solid var(--mwb-glass-border); border-radius: 10px; }
+.app-shell .search-results button:hover { background: #f4eff9; }
+.login .login-brand small { color: var(--mwb-muted); font-family: var(--dt-sans); }
+.login .login-card .eyebrow,
+.login :is(.login-foot,.login-help) { color: var(--mwb-muted); }
+.login .login-decoration { opacity: .5; }
+
+@media (min-width: 768px) {
+  .app-shell:not(.today-shell) .detail-panel {
+    inset: 64px 0 0 auto;
+    width: 440px;
+    max-width: calc(100% - 24px);
+    overscroll-behavior: contain;
+  }
+}
+
+/* The editor floats over the list on tablet and smaller desktop widths. */
+@media (min-width: 768px) and (max-width: 1439px) {
+  .app-shell:not(.today-shell).with-detail .workspace-layout {
+    grid-template-columns: minmax(0,1fr);
+    padding-right: 0;
+  }
+  .app-shell:not(.today-shell).with-detail .workspace-main { padding: 26px clamp(16px,2.15vw,36px) 56px; }
+  .app-shell:not(.today-shell).with-detail .note-row-icon { display: flex; }
+  .app-shell:not(.today-shell).with-detail .list-filter { flex-basis: 12rem; }
+}
+
+@media (max-width: 767px) {
+  .app-shell:not(.today-shell) .workspace-main,
+  .app-shell:not(.today-shell).with-detail .workspace-main {
+    width: 100%;
+    padding: 18px 13px calc(88px + env(safe-area-inset-bottom));
+  }
+  .app-shell:not(.today-shell) .topbar {
+    height: auto;
+    max-width: 100%;
+    min-height: 56px;
+    padding: 4px 12px;
+    gap: 0 8px;
+  }
+  .app-shell:not(.today-shell) .topbar .breadcrumb { flex: 1 1 10rem; min-width: 0; }
+  .app-shell:not(.today-shell) .topbar .breadcrumb .location-page { flex: 0 1 auto; min-width: 0; }
+  .app-shell:not(.today-shell) .topbar .top-actions { flex: 0 1 auto; min-width: 0; max-width: 100%; gap: 5px; }
+  .app-shell:not(.today-shell) .topbar .top-actions .text-button { min-width: 44px; white-space: normal; font-size: 12px; line-height: 1.45; }
+  .app-shell .bottom-nav button { flex: 1 1 0; min-width: 44px; }
+  .app-shell.r3 .page-heading { align-items: center; margin-bottom: 15px; }
+  .app-shell .page-heading h1 { margin-bottom: 5px; }
+  .app-shell.r3 .notes-toolbar,
+  .app-shell.r3 .action-filters { padding: 11px; gap: 9px; }
+  .app-shell.r3 :is(.note-list,.action-list:not(:empty)) { padding: 3px 10px; }
+  .app-shell.r3 .notes-toolbar { display: grid; grid-template-columns: minmax(0,1fr); }
+  .app-shell.r3 .notes-toolbar .list-controls,
+  .app-shell.r3 .action-filters {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+  .app-shell.r3 .notes-toolbar .list-filter,
+  .app-shell.r3 .action-filters > label:first-child { grid-column: 1 / -1; max-width: none; }
+  .app-shell.r3 .notes-toolbar .list-heading { min-height: 0; }
+  .app-shell .list-heading .count { flex-basis: auto; }
+  .app-shell.r3 :is(.action-tabs,.p03-tabs) > button { min-height: 44px; padding: 7px 9px; }
+  .app-shell.r3 .note-list .note-open { gap: 7px; }
+  .app-shell.r3 :is(.note-list,.action-list) > :is(.note-row,.action-row) { padding-inline-start: 10px; gap: 4px; }
+  .app-shell :is(.note-list,.action-list) .row-more:has(> .more-menu) { z-index: 6; }
+  /* Below the last rows there is only the fixed mobile navigation. */
+  .app-shell :is(.note-list,.action-list) > :nth-last-child(-n+2) > .row-more > .more-menu {
+    top: auto;
+    bottom: 100%;
+    max-height: max(56px,calc(100dvh - 144px - env(safe-area-inset-bottom)));
+    overflow-y: auto;
+  }
+  .app-shell.r3 .detail-panel,
+  .app-shell.r3 dialog:has(.note-editor-form,.settings-groups,.search-body) {
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .app-shell .detail-panel :is(input,select,textarea),
+  .app-shell dialog:not(.dt-drawer) :is(input,select,textarea),
+  .login .login-card input { font-size: 16px; }
+  .app-shell:not(.today-shell) :is(.workspace-main,.detail-panel,dialog,.sidebar,.topbar,.bottom-nav) :is(button,select,summary,input:not([type="checkbox"],[type="radio"],[type="hidden"],[type="range"])),
+  .app-shell :is(.sidebar,.topbar,.bottom-nav,.detail-panel,dialog:not(.dt-drawer)) button,
+  .login :is(button,input) { min-height: 44px; }
+  .app-shell:not(.today-shell) :is(.workspace-main,.detail-panel,dialog,.sidebar,.topbar,.bottom-nav) button,
+  .app-shell :is(.sidebar,.topbar,.bottom-nav,.detail-panel,dialog:not(.dt-drawer)) .icon-button,
+  .login button { min-width: 44px; }
+  .app-shell:not(.today-shell) :is(.workspace-main,.detail-panel,dialog) label:has(> input:is([type="checkbox"],[type="radio"])) { min-height: 44px; min-width: 44px; }
+}
+
+@media (max-height: 560px) {
+  .app-shell .settings-groups { position: static; }
+}

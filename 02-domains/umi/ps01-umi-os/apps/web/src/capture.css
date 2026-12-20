@@ -1,0 +1,137 @@
+.app-shell dialog.cap-confirm[open],.app-shell dialog.cap-review[open] {
+  min-height:0; height:fit-content; inset:0; margin:auto; padding:0;
+  max-height:calc(100dvh - 28px); max-width:calc(100vw - 24px);
+  overscroll-behavior:contain; color:#2c2638; background:#faf9fd; border:1px solid #d8d2e4;
+  border-radius:18px; box-shadow:0 16px 90px #281a442b;
+}
+.app-shell dialog.cap-confirm[open] {
+  display:flex; flex-direction:column; width:420px; overflow:auto; padding:20px; gap:14px;
+}
+.app-shell .cap-confirm::backdrop,.app-shell .cap-review::backdrop {background:rgb(35 24 46 / 30%)}
+.app-shell dialog.cap-confirm h2 {margin:0; font-size:20px}
+.cap-prompt {min-height:0; overflow:auto; scrollbar-width:thin; font-size:14px; line-height:1.65; overflow-wrap:anywhere; color:#443c52}
+.cap-prompt p {font:inherit; margin:0 0 6px}
+.cap-prompt p:last-child {color:#655675; margin-bottom:0}
+.cap-prompt .cap-sample {max-height:30dvh; overflow:auto; margin:0 0 12px; padding:12px; color:#272332; border:1px solid #dfd9e8; border-radius:10px; background:white; white-space:pre-wrap}
+.cap-prompt .cap-duration {color:#563899; font-weight:600; font-variant-numeric:tabular-nums}
+.app-shell dialog.cap-confirm>footer,.app-shell dialog.cap-review>footer {display:flex; flex-wrap:wrap; flex:none; gap:8px; justify-content:flex-end}
+.app-shell dialog.cap-confirm>footer {padding:0; border:0; background:none}
+.app-shell :is(dialog.cap-confirm,dialog.cap-review)>footer button,.app-shell .cap-warning button,
+.app-shell .cap-entry .cap-split button,.app-shell dialog.cap-review .cap-abandon {
+  font:inherit; font-size:14px; font-weight:500; background:#fff; color:#554a6a;
+  min-height:44px; padding:7px 14px; border-radius:10px; border:1px solid #ded7e8;
+}
+.app-shell dialog.cap-confirm>footer button.primary,.app-shell dialog.cap-review>footer button.dt-primary {color:#fff; border-color:#60479c; background:#60479c}
+.app-shell .cap-entry .cap-split {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px; color:#584d69; font-size:12px; padding-top:5px; border-top:1px solid #ebe6f3}
+.app-shell .cap-entry .cap-split button {color:#54378d; background:#f4effb; font-size:13px}
+.app-shell .dt-tasks .cap-entry .dt-capture-actions .cap-ai {border:1px solid #ded7e8; color:#5a477a; background:transparent}
+.app-shell .dt-tasks .cap-entry .dt-capture-actions .cap-ai:disabled {opacity:1; border-color:transparent; background:#eeebf3; color:#746b81}
+.dt-tasks .cap-entry .dt-capture-source textarea {max-height:84px}
+.cap-entry .dt-mic {touch-action:none}
+.app-shell .cap-warning {display:grid; gap:6px; min-width:0; overflow-wrap:anywhere; padding:10px 12px; background:#fff8eb; color:#6e4a18; font-size:13px; margin:6px 0; border:1px solid #ead9b7; border-radius:12px}
+.cap-warning>div {display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
+.app-shell .cap-warning p {margin:0; color:inherit; max-height:84px; overflow:auto; line-height:1.6}
+.app-shell .cap-warning button {justify-self:start; padding-inline:10px; font-size:13px; color:#614622; border-color:#e2cfb4}
+.app-shell dialog.cap-review[open] {display:flex; flex-direction:column; width:512px; max-height:min(880px,100dvh - 28px); overflow:hidden}
+.app-shell dialog.cap-review>header {padding:12px 16px; min-height:0; flex:none}
+.app-shell dialog.cap-review>header h2 {font-size:21px; line-height:1.35; margin:0}
+.app-shell dialog.cap-review>header p {font-size:13px; margin:3px 0 0; font-variant-numeric:tabular-nums}
+.cap-review .dt-drawer-scroll {flex:1 1 auto; padding:12px 16px; min-width:0}
+.cap-review .dt-original {overflow-wrap:anywhere; margin:0; font-size:13px}
+.cap-review .dt-original summary {padding-block:10px; cursor:pointer}
+.cap-review .dt-original p {white-space:pre-wrap}
+.cap-review .cap-hint {font-size:13px; margin:0 0 12px; color:#675e75}
+.cap-review .dt-picks {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px; gap:6px}
+.cap-review .dt-picks label {margin:0; min-width:0}
+.cap-review .dt-picks select {width:100%; border-radius:9px; padding-inline:6px; font-size:13px}
+.app-shell .cap-review .dt-picks>button,.app-shell dialog.cap-review>header button {min-width:44px; min-height:44px}
+.app-shell .cap-review .dt-candidate :is(input:not([type=checkbox]),select,button) {min-height:44px; min-width:0; max-width:100%}
+.cap-review .dt-candidate fieldset label {font-size:12px}
+.cap-review .dt-candidate fieldset {min-inline-size:0; grid-template-columns:minmax(0,1fr)}
+.app-shell dialog.cap-review .cap-abandon {border-color:transparent; background:transparent; color:#814135}
+.cap-review .dt-card-error {overflow-wrap:anywhere; line-height:1.5}
+@media(max-width:540px){
+ .cap-review .dt-drawer-scroll {padding:8px 10px}
+ .cap-review .dt-candidate {padding:10px}
+ .app-shell dialog.cap-review>footer,.app-shell dialog.cap-review>header {padding:9px 12px}
+ .app-shell :is(dialog.cap-confirm,dialog.cap-review)>footer button {padding-inline:10px}
+}
+@media(max-width:370px){
+ .cap-review .dt-date-pair {grid-template-columns:minmax(0,1fr)}
+ .app-shell dialog.cap-confirm[open] {padding:14px}
+}
+@media(max-height:450px){
+ .app-shell dialog.cap-review>footer,.app-shell dialog.cap-review>header {padding-block:4px}
+ .app-shell dialog.cap-review>header h2 {font-size:18px}
+ .app-shell dialog.cap-confirm[open] {padding:12px; gap:6px}
+}
+
+.cap-review .dt-drawer-scroll {min-height:0; overflow:auto}
+.app-shell .cap-review .dt-candidate {padding:0; border-radius:12px; overflow-wrap:anywhere; min-width:0}
+.app-shell .cap-review .dt-candidate:has([role=alert]) {border-color:#cd8e87}
+.app-shell .cap-review .dt-candidate .cap-row {
+ display:grid; grid-template-columns:28px minmax(0,1fr) 18px; gap:6px; align-items:center; width:100%;
+ margin:0; padding:14px 12px; text-align:left; white-space:normal; background:none;
+ border-radius:11px; color:#2c2638; border:none; font-size:15px; font-weight:500; line-height:1.45;
+}
+.app-shell .cap-review .dt-candidate .cap-row:hover,.app-shell .cap-review .cap-open .cap-row {background:#f5f2fb}
+.cap-row .cap-num {font:600 12px/1.4 'Segoe UI',sans-serif; font-variant-numeric:tabular-nums; color:#736484; align-self:start; padding-top:3px}
+.cap-row svg {color:#765b9d}
+.cap-row[aria-expanded=true] svg {transform:rotate(180deg)}
+.cap-copy {display:grid; grid-template-columns:minmax(0,1fr); gap:4px; color:#483e57}
+.cap-copy strong {font-weight:600; color:#292533; white-space:pre-wrap}
+.cap-copy small {font-size:13px; color:#625673; font-variant-numeric:tabular-nums}
+.cap-copy>span {font-size:13px; white-space:pre-wrap}
+.cap-edit {padding:12px}
+.cap-edit label {margin-block:0}
+.cap-edit fieldset textarea {min-height:66px; max-height:200px; resize:vertical}
+.cap-review .dt-candidate .dt-card-error {margin:0 12px 12px}
+.app-shell .cap-review .cap-undo {font-size:14px; min-height:44px; color:#5b4289; padding-inline:12px}
+@media (max-width:370px){
+ .app-shell .cap-review .dt-candidate .cap-row {padding:10px 8px; grid-template-columns:20px minmax(0,1fr) 18px}
+ .cap-edit {padding:8px}
+}
+
+.cap-listen {display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-block:8px 12px}
+.app-shell .cap-listen button {min-height:44px; padding:7px 14px; background:#fff; color:#59468f; border:1px solid #ded7eb; border-radius:10px}
+
+.cap-prompt .cap-preview-label {
+  display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between;
+  margin:0 0 6px; gap:4px 10px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#5a506c;
+}
+.cap-preview-label .cap-preview-summary {color:#236356; font-variant-numeric:tabular-nums}
+.cap-prompt .cap-sample mark {
+  background:#e4f3ed; color:#175748; border-radius:4px;
+  font-weight:550; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+}
+.app-shell dialog.cap-confirm .cap-prompt .cap-sample:focus-visible {outline:2px solid #694eaa; outline-offset:-2px}
+.cap-prompt .cap-preview-local {
+  display:flex; align-items:flex-start; gap:6px; font-size:13px; margin-top:8px;
+}
+.cap-prompt .cap-preview-local svg {flex:none; margin-top:3px}
+.app-shell dialog.cap-confirm>footer button:only-child {background:#f4f1fb; color:#533982}
+
+/* Keep the unredacted editor out of view while the consent sheet is on top. */
+.app-shell dialog.cap-confirm h2:focus-visible {
+  outline:0; border-inline-start:3px solid #7359ac; padding-inline-start:10px;
+}
+.app-shell dialog.cap-confirm .cap-paused {
+  border-radius:10px;
+  margin:0; padding:9px 18px; background:#fff5e3; color:#734716; font-size:14px; line-height:1.45;
+}
+@media(max-height:320px){
+  .app-shell dialog.cap-confirm .cap-paused {padding:4px 8px; font-size:13px}
+  .app-shell dialog.cap-confirm.cap-send h2 {font-size:18px}
+  .cap-prompt .cap-preview-label {margin-bottom:2px}
+  .cap-prompt .cap-sample {padding-block:6px}
+}
+.app-shell:has(.cap-entry[data-preview]) .dt-capture-source textarea {visibility:hidden}
+.app-shell dialog.cap-confirm.cap-send::backdrop {
+  backdrop-filter:blur(4px); background:rgb(35 24 46 / 34%);
+}
+.app-shell dialog.cap-confirm.cap-send .cap-sample {
+  scrollbar-gutter:stable; padding-right:8px; line-height:1.75; color:#282335;
+}
+@media (prefers-reduced-transparency:reduce){
+  .app-shell dialog.cap-confirm.cap-send::backdrop {backdrop-filter:none; background:#4e475c}
+}

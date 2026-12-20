@@ -1,0 +1,377 @@
+.app-shell.r3 dialog.mwb-cmdk[open] {
+  --cmd-rule: #e6e0ed;
+  --cmd-margin: clamp(14px, calc((100dvh - 664px) * .37), 156px);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  inset:0;
+  width:min(648px,calc(100vw - 32px));
+  max-width:calc(100vw - 32px);
+  height:fit-content;
+  max-height:min(672px,calc(100dvh - var(--cmd-margin) - 14px));
+  margin:var(--cmd-margin) auto auto;
+  padding:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-radius:20px;
+  border:1px solid #cec5df;
+  color:var(--mwb-ink);
+  background:linear-gradient(165deg,#fff 0,#fcfaff 82%,#f8f6fc);
+  box-shadow:0 22px 78px #28184c36,0 3px 9px #28184c0d;
+  font-variant-numeric:tabular-nums;
+}
+.app-shell dialog.mwb-cmdk::backdrop {background:#1d142b40; backdrop-filter:blur(3px)}
+.app-shell.r3 dialog.mwb-cmdk > header {
+  position:static;
+  flex:none;
+  min-height:50px;
+  padding:6px 10px 0 20px;
+  border:none;
+  background:transparent;
+}
+.app-shell.r3 dialog.mwb-cmdk > header h2 {font-size:20px;line-height:1.25;margin:0}
+.app-shell .mwb-cmdk > header button {height:44px;width:44px}
+.app-shell .mwb-cmdk .search-body {
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:8px 0 0;
+  min-height:0;
+  min-width:0;
+}
+.app-shell .mwb-cmdk .cmd-field {
+  display:flex;
+  flex:none;
+  align-items:center;
+  margin:0 16px;
+  padding:1px 2px 1px 14px;
+  border-radius:13px;
+  background:white;
+  border:1px solid #c9c1d9;
+  color:var(--mwb-iris-strong);
+}
+.app-shell .mwb-cmdk .cmd-field:focus-within {
+  border-color:var(--mwb-iris);
+  box-shadow:0 0 0 3px #6743b718;
+}
+.app-shell .mwb-cmdk .cmd-field svg {flex:none}
+.app-shell .mwb-cmdk .cmd-field .mwb-cmdk-input {
+  min-width:0;
+  flex:1;
+  height:44px;
+  min-height:44px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  box-shadow:none;
+  padding:6px 10px;
+  margin:0;
+  background:transparent;
+  color:var(--mwb-ink-strong);
+  font:500 16px/1.4 var(--dt-sans);
+  letter-spacing:0;
+}
+.app-shell .mwb-cmdk .cmd-field .mwb-cmdk-input::placeholder {color:#756e80;font-weight:400}
+.app-shell .mwb-cmdk .cmd-field button,
+.app-shell .mwb-cmdk .cmd-filters button,
+.app-shell .mwb-cmdk .cmd-pager button,
+.app-shell .mwb-cmdk .cmd-warning button {
+  flex:none;
+  height:44px;
+  min-width:44px;
+  padding:0 10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#645a73;
+  font-size:14px;
+  font-weight:500;
+  background:transparent;
+  border:0;
+  border-radius:8px;
+  box-shadow:none;
+}
+.app-shell .mwb-cmdk .cmd-filters {
+  display:flex;
+  flex:none;
+  gap:6px;
+  margin:4px 16px 0;
+  border-bottom:1px solid var(--cmd-rule);
+}
+.app-shell .mwb-cmdk .cmd-filters button {position:relative;letter-spacing:.02em}
+.app-shell .mwb-cmdk .cmd-filters button[aria-pressed=true] {color:var(--mwb-iris-strong);font-weight:650}
+.app-shell .mwb-cmdk .cmd-filters button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset:auto 10px -1px;
+  height:3px;
+  background:var(--mwb-iris);
+  border-radius:2px 2px 0 0;
+}
+.app-shell .mwb-cmdk .cmd-info,.app-shell .mwb-cmdk .cmd-keys {
+  flex:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-height:34px;
+  padding:6px 20px;
+  font-size:12px;
+  color:#655c72;
+  line-height:1.5;
+}
+.app-shell .mwb-cmdk .cmd-info span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-shell .mwb-cmdk .cmd-info span:last-child{text-align:right}
+.app-shell .mwb-cmdk .cmd-info [role=alert]{color:#a83828}
+.app-shell .mwb-cmdk .cmd-warning,.app-shell .mwb-cmdk .cmd-feedback {
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  margin:0 14px 8px;
+  padding:0 4px 0 10px;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+  color:#84411c;
+  background:#ffefe0;
+  font-size:13px;
+  line-height:1.55;
+}
+.app-shell .mwb-cmdk .cmd-feedback {flex-wrap:wrap;color:#30495a;background:#eef3f7;padding:8px 10px}
+.app-shell .mwb-cmdk .cmd-feedback input {min-width:0;min-height:44px;font-size:14px;flex:1 1 240px}
+.app-shell .mwb-cmdk .cmd-warning button {color:inherit;font-weight:650}
+.app-shell .mwb-cmdk .mwb-cmdk-list {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:0 1 auto;
+  overflow-y:auto;
+  min-height:46px;
+  max-height:424px;
+  margin:0;
+  padding:1px 10px 9px;
+  scroll-padding-block:2px;
+  overscroll-behavior:contain;
+  scrollbar-color:#c9c1d9 transparent;
+  scrollbar-width:thin;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-list[hidden]{display:none}
+.app-shell .mwb-cmdk .mwb-cmdk-item {
+  display:grid;
+  grid-template-columns:20px minmax(0,1fr) auto;
+  flex:none;
+  align-items:center;
+  justify-content:start;
+  gap:12px;
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  margin:0;
+  padding:9px 12px;
+  border:1px solid transparent;
+  border-radius:11px;
+  color:var(--mwb-ink);
+  background:transparent;
+  text-align:left;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-item > svg {color:#827890}
+.app-shell .mwb-cmdk .mwb-cmdk-item .cmd-text {min-width:0;display:block;line-height:1.48;overflow-wrap:anywhere}
+.app-shell .mwb-cmdk .mwb-cmdk-item strong {font:560 14px/1.48 var(--dt-sans);color:inherit;display:inline;white-space:normal}
+.app-shell .mwb-cmdk .mwb-cmdk-item mark {
+  color:inherit;
+  background:#f8e7ad;
+  font-weight:650;
+  border-radius:3px;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-item .mwb-ref-code {display:inline-block;margin-inline-start:6px;vertical-align:baseline}
+.app-shell .mwb-cmdk .mwb-cmdk-item .cmd-meta,
+.app-shell .mwb-cmdk .mwb-cmdk-item small {color:#655e70;font-size:12px;line-height:1.55;font-weight:400}
+.app-shell .mwb-cmdk .mwb-cmdk-item small {
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  margin:2px 0 0;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-item .cmd-meta {
+  display:flex;
+  flex:none;
+  max-width:236px;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  overflow-wrap:anywhere;
+  text-align:right;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-item:hover:not([aria-selected=true]) {background:#f6f3fb;color:var(--mwb-ink)}
+.app-shell .mwb-cmdk .mwb-cmdk-item[aria-selected=true] {
+  background:#eee9fc;
+  color:#402884;
+  border-color:#e2d9f8;
+  box-shadow:inset 3px 0 #7354b8;
+  outline:0;
+}
+.app-shell .mwb-cmdk .mwb-cmdk-item[aria-selected=true] :is(.cmd-meta,svg){color:#604793}
+.app-shell .mwb-cmdk .cmd-pager {
+  display:flex;
+  flex:none;
+  flex-wrap:wrap;
+  margin:0 10px;
+  padding:1px 0;
+  gap:0 4px;
+  border-top:1px solid var(--cmd-rule);
+}
+.app-shell .mwb-cmdk .cmd-pager button {font-size:13px;color:var(--mwb-iris-strong);padding:0 8px}
+.app-shell .mwb-cmdk :is(.cmd-filters,.cmd-pager,.cmd-field,.cmd-warning) button:hover{background:#7551ae0b}
+.app-shell .mwb-cmdk :is(.cmd-filters,.cmd-pager,.cmd-field,.cmd-warning) button:focus-visible{outline:2px solid var(--mwb-iris);outline-offset:-2px}
+.app-shell .mwb-cmdk .cmd-keys {
+  display:flex;
+  gap:22px;
+  min-height:43px;
+  justify-content:flex-start;
+  border-top:1px solid var(--cmd-rule);
+  background:#f8f6fc;
+}
+.app-shell .mwb-cmdk .cmd-keys span {display:inline-flex;align-items:center;gap:4px}
+.app-shell .mwb-cmdk .cmd-keys span:last-child {margin-left:auto}
+.app-shell .mwb-cmdk .cmd-keys kbd {font:500 12px/1.4 var(--dt-sans);padding:0 5px;border:1px solid #dbd4e9;border-radius:5px;background:white;color:#534961}
+@media (max-width:640px) {
+  .app-shell.r3 dialog.mwb-cmdk[open] {
+    inset:0;
+    margin:0;
+    width:100%;
+    height:100dvh;
+    max-width:100%;
+    max-height:100dvh;
+    border:0;
+    border-radius:0;
+    padding:max(0px,env(safe-area-inset-top)) 0 max(6px,env(safe-area-inset-bottom));
+  }
+  .app-shell.r3 dialog.mwb-cmdk > header {padding-inline:15px 7px}
+  .app-shell .mwb-cmdk .search-body {flex:1 1 auto;padding-top:6px}
+  .app-shell .mwb-cmdk .cmd-field {margin-inline:12px}
+  .app-shell .mwb-cmdk .cmd-filters {margin-inline:10px;justify-content:space-between;gap:0}
+  .app-shell .mwb-cmdk .cmd-filters button {padding:0 5px;flex:1}
+  .app-shell .mwb-cmdk .cmd-info {padding-inline:15px}
+  .app-shell .mwb-cmdk .cmd-pager button {padding-inline:4px;flex:1 0 auto}
+  .app-shell .mwb-cmdk .mwb-cmdk-list {flex:1 1 auto;max-height:none;padding-inline:7px}
+  .app-shell .mwb-cmdk .mwb-cmdk-item {grid-template-columns:19px minmax(0,1fr);gap:2px 9px;padding:8px 11px}
+  .app-shell .mwb-cmdk .mwb-cmdk-item > svg {align-self:start;margin-top:2px}
+  .app-shell .mwb-cmdk .mwb-cmdk-item .cmd-meta {grid-column:2;max-width:none;justify-content:start;text-align:left;line-height:1.4}
+  .app-shell .mwb-cmdk .mwb-cmdk-item[data-short] {grid-template-columns:19px minmax(0,1fr) auto;min-height:46px}
+  .app-shell .mwb-cmdk .mwb-cmdk-item[data-short] > svg {align-self:center;margin:0}
+  .app-shell .mwb-cmdk .mwb-cmdk-item[data-short] .cmd-meta {grid-column:3;align-self:center;text-align:right;max-width:92px}
+  .app-shell .mwb-cmdk .cmd-keys{display:none}
+  .app-shell .top-actions .top-search {min-width:44px;min-height:44px}
+}
+@media (max-height:500px){
+  .app-shell.r3 dialog.mwb-cmdk[open]{--cmd-margin:0px;max-height:100dvh}
+  .app-shell.r3 dialog.mwb-cmdk > header{min-height:44px;padding-block:0}
+  .app-shell .mwb-cmdk .search-body{padding-top:0}
+  .app-shell .mwb-cmdk .cmd-filters{margin-top:0}
+  .app-shell .mwb-cmdk .cmd-info{min-height:26px;padding-block:3px}
+  .app-shell .mwb-cmdk .cmd-keys{display:none}
+  .app-shell .mwb-cmdk .cmd-pager {max-height:94px;overflow:auto}
+}
+@media (max-height:300px) {
+  .app-shell.r3 dialog.mwb-cmdk > header {
+    position:absolute;
+    inset:max(4px,env(safe-area-inset-top)) 4px auto auto;
+    padding:0;
+    width:44px;
+  }
+  .app-shell.r3 dialog.mwb-cmdk > header h2 {display:none}
+  .app-shell .mwb-cmdk .search-body {padding-top:4px}
+  .app-shell .mwb-cmdk .cmd-field {margin-inline:8px 50px}
+}
+@media (forced-colors:active){
+  .app-shell .mwb-cmdk .mwb-cmdk-item[aria-selected=true],.app-shell .mwb-cmdk .cmd-filters button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+
+/* Keep the search and reading surfaces in a single keyboard context. */
+.app-shell .mwb-cmdk .mwb-cmdk-item .cmd-place {
+  display:inline;
+  color:#624a92;
+  font:600 12px/1.5 var(--dt-sans);
+  padding-inline-end:.7em;
+  font-variant-numeric:tabular-nums;
+}
+.app-shell.r3 dialog.mwb-cmdk.cmd-reading[open] {
+  overflow:hidden;
+  background:#fff;
+}
+.app-shell.r3 dialog.cmd-reading > header h2 {
+  font:600 13px/1.55 var(--dt-sans);
+  color:#635775;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  padding-right:8px;
+}
+.app-shell.r3 dialog.cmd-reading > header button {flex:none}
+.app-shell .mwb-cmdk .cmd-page {
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  outline:none;
+  overscroll-behavior:contain;
+  overflow:auto;
+  padding:0 clamp(16px,3.2vw,26px) 16px;
+  scrollbar-width:thin;
+  scrollbar-color:#c9c1d9 transparent;
+}
+.cmd-page .cmd-opening {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 20px;
+  font-size:14px;
+  color:#635775;
+  padding:6px 0 16px;
+}
+.cmd-page .cmd-opening > button {
+  min-height:44px;
+  color:#56388e;
+  font-size:14px;
+  font-weight:600;
+  padding-inline:6px;
+}
+.app-shell .cmd-page .knowledge {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  margin:0;
+}
+.app-shell .cmd-page .knowledge section.document-search,
+.app-shell .cmd-page .knowledge .document-search article.dr-reading {margin:0}
+.app-shell .cmd-page .dr-controls {top:0}
+.app-shell .cmd-page .dr-reading:focus-visible {
+  outline:0;
+}
+.app-shell .cmd-page .dr-reading:focus-visible > .dr-controls {
+  box-shadow:0 2px 0 #7254b3;
+}
+.app-shell .cmd-page .dr-reading .dr-paper > h3 {
+  letter-spacing:-.018em;
+}
+.app-shell .cmd-page .dr-passage {
+  line-break:auto;
+  text-wrap:pretty;
+}
+.app-shell .cmd-page .dr-paper {padding-top:20px}
+.app-shell .cmd-page .dr-neighbor {color:#625c6b}
+@media (forced-colors:active) {
+  .app-shell .cmd-page .dr-reading:focus-visible > .dr-controls {outline:2px solid Highlight;outline-offset:-2px}
+}
+.app-shell .cmd-page .knowledge .document-search .cmd-version {
+  margin-top:8px;
+  margin-inline-start:auto;
+  color:#553993;
+}
+@media (max-height:540px) {
+  .app-shell.r3 dialog.mwb-cmdk.cmd-reading > header {display:none}
+  .app-shell .cmd-page .dr-paper {padding-top:6px}
+}

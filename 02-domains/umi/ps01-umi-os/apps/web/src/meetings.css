@@ -1,0 +1,43 @@
+.meetings { margin: 1.25rem 0; padding: 1rem; border: 1px solid #dcd9df; border-radius: .65rem; background: #fcfbfd; }
+.meetings .meeting-heading, .meetings .meeting-heading h2, .meetings .meeting-buttons,
+.meetings .meeting-proposal > header, .meetings .meeting-list li { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.meetings .meeting-heading { justify-content: space-between; }
+.meetings .meeting-heading h2, .meetings h3, .meetings h4, .meetings h5 { margin: .25rem 0; }
+.meetings .meeting-content { display: grid; gap: .75rem; margin-top: .75rem; }
+.meetings form, .meetings fieldset { display: grid; gap: .7rem; min-width: 0; }
+.meetings fieldset { border: 0; margin: 0; padding: 0; }
+.meetings fieldset fieldset { border-left: 2px solid #ded6e7; padding-left: .8rem; }
+.meetings legend, .meetings h4 { font-weight: 650; }
+.meetings legend { margin-bottom: .4rem; }
+.meetings label { display: grid; gap: .3rem; align-items: start; }
+.meetings :is(input, select, textarea) { width: 100%; max-width: 36rem; min-width: 0; font: inherit; }
+.meetings textarea { resize: vertical; }
+.meetings :is(button, input, select) { min-height: 2.75rem; }
+.meetings button { justify-self: start; }
+.meetings :is(ul, p, dl) { margin-block: .35rem; }
+.meetings .meeting-list { list-style: none; padding: 0; }
+.meetings .meeting-list [aria-current] { font-weight: 700; }
+.meetings .meeting-detail { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .4rem .9rem; }
+.meetings .meeting-detail dt, .meetings small, .meetings .meeting-proposal header span { color: #635d6e; }
+.meetings .meeting-detail dd { margin: 0; }
+.meetings .meeting-proposal, .meetings .meeting-task, .meetings .meeting-original, .meetings .meeting-conflict { padding: .9rem; margin-block: .7rem; border: 1px solid #dedbe3; border-radius: .5rem; }
+.meetings .meeting-proposal { display: grid; gap: .35rem; }
+.meetings .meeting-conflict, .meetings .meeting-pending { border-left: 3px solid #ab742e; padding-left: .8rem; }
+.meetings .meeting-options { border-block: 1px solid var(--mwb-line,#e6e0e9); }
+.meetings .meeting-options > summary { padding: .65rem 0; color: var(--mwb-muted,#655d68); cursor: pointer; }
+.meetings .meeting-options > div { display: grid; gap: .7rem; padding-bottom: .75rem; }
+.meetings blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 2px solid #87729e; }
+.meetings :is(pre, blockquote, .meeting-quote, dd) { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .meetings { padding: .65rem; }
+    .knowledge .meetings article, .knowledge .meetings form { padding: .65rem; }
+    .meetings .meeting-detail { grid-template-columns: 1fr; gap: .2rem; }
+    .meetings .meeting-detail dd { margin-bottom: .35rem; }
+}
+@media (max-width: 520px) {
+    .main-shell:has(.meetings) .topbar :is(.location-scope, .location-divider) { display: none; }
+    .main-shell:has(.meetings) .topbar .location-page { flex: 0 1 auto; min-width: 0; }
+    .main-shell:has(.meetings) .top-actions .text-button {
+        max-width: 25vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+}

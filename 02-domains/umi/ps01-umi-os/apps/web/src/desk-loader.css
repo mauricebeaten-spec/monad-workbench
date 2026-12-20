@@ -1,0 +1,37 @@
+/* Compact fallback over the existing view. The close action stays available
+   even with slow or unavailable code and a very short landscape viewport. */
+.app-shell dialog.mwb-desk-dialog {
+  width: min(26rem, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  height: fit-content;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  overflow: auto;
+}
+.app-shell dialog.mwb-desk-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: 10px 12px 10px 20px;
+}
+.app-shell dialog.mwb-desk-dialog header .icon-button { min-width: 44px; min-height: 44px; }
+.mwb-desk-load {
+  display: grid;
+  gap: .7rem;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.app-shell dialog.mwb-desk-dialog .mwb-desk-load { padding: 16px 20px 20px; }
+.mwb-desk-load p { margin: 0; }
+.mwb-desk-load:focus { outline: none; }
+.mwb-desk-load button { justify-self: start; min-height: 44px; }
+.app-shell dialog.mwb-desk-dialog .mwb-desk-load button { min-height: 44px; padding-inline: 20px; justify-self: end; }
+@media (max-height: 360px) {
+  .app-shell dialog.mwb-desk-dialog header { padding-block: 3px; }
+  .app-shell dialog.mwb-desk-dialog .mwb-desk-load { padding-block: 8px 12px; gap: .35rem; }
+}

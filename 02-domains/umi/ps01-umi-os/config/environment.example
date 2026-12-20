@@ -1,0 +1,24 @@
+# No live secrets in this specification package. Do not commit real values.
+APP_ENV=local
+HOST=127.0.0.1
+PORT=4349
+DATABASE_URL=
+AUTH_SECRET=
+APP_PUBLIC_ORIGIN=http://127.0.0.1:4349
+MODEL_MODE=fake
+LIVE_AI_ENABLED=false
+EXTERNAL_FETCH_ENABLED=false
+PRODUCTION_APPROVED=false
+BAILIAN_WORKSPACE_ID=
+BAILIAN_BASE_URL=
+BAILIAN_API_KEY=
+OBJECT_STORAGE_MODE=local_private
+COS_BUCKET=
+COS_REGION=
+COS_ACCESS_KEY_ID=
+COS_SECRET_ACCESS_KEY=
+BACKUP_ENCRYPTION_PUBLIC_KEY=
+# Recovery private key must be held separately from the production host.
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+# Never put API keys or long-lived credentials in VITE_* variables.

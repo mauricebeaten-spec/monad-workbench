@@ -1,0 +1,147 @@
+{
+  "checked_on": "2026-09-12",
+  "source_type": "OFFICIAL_PUBLIC_DOCUMENTATION",
+  "account_verified": false,
+  "sources": [
+    {
+      "id": "S01",
+      "title": "百炼产品与数据使用条款说明",
+      "url": "https://help.aliyun.com/zh/model-studio/what-is-model-studio",
+      "summary": "按量API、团队与个人套餐的数据条款不同；必须核实具体生产方案。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S02",
+      "title": "Qwen3.8-Flash官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash",
+      "summary": "北京文本输入0.8元/M、输出2.7元/M；支持的模态与工具需账户探测。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S03",
+      "title": "Qwen3.7-Plus官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+      "summary": "北京输入≤256K：输入2元/M、输出8元/M；长输入有不同梯度。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S04",
+      "title": "DeepSeek-V4-Pro官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/deepseek-v4-pro",
+      "summary": "本规格算例使用别名页面北京12元/M输入、24元/M输出，不混用快照峰谷价。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S05",
+      "title": "Qwen3.8-Max官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-max",
+      "summary": "北京12元/M输入、36元/M输出；高档模型按需启用。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S06",
+      "title": "Qwen3.5-OCR官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-5-ocr",
+      "summary": "北京0.5元/M输入、2元/M输出；本规格仍要求优先本地文本提取。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S07",
+      "title": "Qwen3-ASR-Flash官方模型页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-asr-flash",
+      "summary": "北京按音频秒计价0.00022元/秒；10小时的单纯转写为7.92元。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S08",
+      "title": "Qwen3.7文本向量Flash官方页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-text-embedding-flash",
+      "summary": "北京0.125元/M输入；支持多种维度，规格候选1024维。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S09",
+      "title": "Qwen3.7文本重排序官方页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-text-rerank",
+      "summary": "北京0.5元/M输入；排序上下文与token计算单独验证。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S10",
+      "title": "百炼地域与接入域名",
+      "url": "https://help.aliyun.com/zh/model-studio/regions",
+      "summary": "区分接入地域、数据存储、推理范围和业务空间专属域名。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S11",
+      "title": "Capacitor Local Notifications",
+      "url": "https://capacitorjs.com/docs/apis/local-notifications",
+      "summary": "Android通知与精确闹钟权限、调度降级、Doze和本地ID约束。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S12",
+      "title": "Android官方闹钟调度文档",
+      "url": "https://developer.android.com/develop/background-work/services/alarms",
+      "summary": "系统闹钟、权限、休眠与适用能力；不能据此保证任意设备状态必达。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S13",
+      "title": "pg-boss官方项目",
+      "url": "https://github.com/timgit/pg-boss",
+      "summary": "PostgreSQL后台队列可用于减少独立组件；外部副作用仍需业务幂等。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S14",
+      "title": "MDN本地存储配额与清理",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria",
+      "summary": "浏览器存储有配额和清理条件，持久化不能代替服务端备份。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S15",
+      "title": "pgvector官方项目",
+      "url": "https://github.com/pgvector/pgvector",
+      "summary": "在PostgreSQL中提供向量查询；索引、过滤与资源需要基准验证。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S16",
+      "title": "FCM Android官方接入说明",
+      "url": "https://firebase.google.com/docs/cloud-messaging/android/get-started",
+      "summary": "Google服务环境条件；不得将FCM当作所有Android唯一通道。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S17",
+      "title": "百炼内置联网搜索",
+      "url": "https://help.aliyun.com/zh/model-studio/web-search",
+      "summary": "北京turbo 3元/千次、max 4元/千次，加模型输入；不同模型策略和MCP不是同一契约。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S18",
+      "title": "PostgreSQL Row Security Policies",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "summary": "RLS与owner/superuser/BYPASSRLS边界，应用角色需约束。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S19",
+      "title": "主流轻量应用服务器公开价格参考",
+      "url": "https://www.aliyun.com/product/swas",
+      "summary": "入门2核4GB轻量服务器月付公开参考价；不是实际下单或续费保证。",
+      "checked_on": "2026-09-12"
+    },
+    {
+      "id": "S20",
+      "title": "Caddy Automatic HTTPS",
+      "url": "https://caddyserver.com/docs/automatic-https",
+      "summary": "可自动获取续期证书；DNS、端口和证书状态仍需配置与监控。",
+      "checked_on": "2026-09-12"
+    }
+  ]
+}

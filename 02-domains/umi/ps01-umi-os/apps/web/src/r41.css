@@ -1,0 +1,65 @@
+/* R4.1: local hierarchy and feedback polish; retain R4 layout and tokens. */
+.r41 .breadcrumb{font-size:13px;font-weight:400;color:#67616f;gap:8px;flex:1}
+.r41 .breadcrumb>span{display:block;min-width:0}
+.r41 .breadcrumb .location-scope{max-width:160px}
+.r41 .breadcrumb .location-divider{color:#706777;flex:none}
+.r41 .breadcrumb .location-page{color:#57505f;flex:none}
+.r41 .recent-open{padding-bottom:8px;margin-bottom:0}
+.r41 .recent-open h2{margin-bottom:8px}
+.r41 .recent-empty{margin:0;font-size:12px;line-height:20px;color:#706777}
+.r41 .recent-open li button{min-height:52px;padding:6px 4px}
+.r41 .recent-open time{display:block;font-size:12px;color:#706777;margin-top:4px}
+.r41 .note-row.r2-row{min-height:88px}
+.r41 .note-copy strong{font-size:15px;line-height:1.5;color:#302b39}
+.r41 .note-copy .note-excerpt{font-size:13px;color:#595260;line-height:1.55;margin-top:3px}
+.r41 .note-meta,.r41 .note-meta time{color:#655d6d;font-size:12px}
+.r41 .workspace-tag{background:#f6f3fa;color:#685581;font-size:12px}
+.r41 .note-row:hover{background:#faf9fc}
+.r41 .note-row.is-selected,.r41 .note-row.is-active{background:#f1ecf9}
+.r41 .note-row:focus-within{box-shadow:inset 3px 0 #9279bd}
+.r41 .note-row .row-more>.icon-button{min-width:44px;min-height:44px;color:#655d6d}
+.r41 .optional-title summary{color:#655d6d;font-size:13px;gap:8px}
+.r41 .optional-title summary::before{content:'+';font-size:17px}
+.r41 .optional-title[open] summary::before{content:'−'}
+.r41 .draft-boundary{font-size:12px;color:#706777;margin:8px 0 0}
+.r41 .purge-toast{position:fixed;right:24px;bottom:24px;z-index:80;display:flex;align-items:center;gap:10px;max-width:min(440px,calc(100vw - 32px));padding:8px 10px 8px 16px;border:1px solid #d9e3dd;border-radius:10px;background:#f7faf8;box-shadow:0 4px 18px #25232b12;color:#344c3e;font-size:14px;line-height:1.6;animation:r41-toast-in 160ms ease-out}
+.r41 .purge-toast>span{min-width:0}.r41 .purge-toast>svg,.r41 .purge-toast>button{flex:none}
+.r41 .purge-incomplete{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff8f3;border:1px solid #ead6c4;border-radius:8px;padding:8px 12px;margin:0 0 18px;font-size:14px;color:#795032}
+@keyframes r41-toast-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.r41 .breadcrumb{gap:6px;font-size:12px}.r41 .breadcrumb .location-scope{max-width:88px}.r41 .purge-toast{right:16px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}.r41 .note-row.r2-row{min-height:92px}}
+@media(prefers-reduced-motion:reduce){.r41 .purge-toast{animation:none;transition:none}}
+
+@media (max-width: 1199px) {
+  .r41 .daily-rail-toggle { display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 1023px) {
+  .r41 .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .r41 .topbar .breadcrumb {
+    flex: 1 0 max-content;
+    max-width: 100%;
+  }
+  .r41 .top-actions {
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  .r41 .top-actions .text-button {
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
+.desktop-reminder-permission {display:flex;align-items:center;gap:.75rem;margin:.75rem 0;color:var(--muted,#596661);font-size:.9rem}
+.desktop-reminder-banners {position:fixed;z-index:20;inset:calc(env(safe-area-inset-top,0px) + 4.75rem) 1rem auto auto;width:min(23rem,calc(100vw - 2rem));max-height:48vh;overflow:auto;display:grid;gap:.5rem}
+@media (max-width: 767px) {
+  .desktop-reminder-banners { top: calc(env(safe-area-inset-top,0px) + 6.5rem); }
+}
+.desktop-reminder-banner {padding:1rem;border:1px solid #9cb9a6;border-radius:.75rem;background:#fff;color:#203f30;box-shadow:0 .2rem 1rem #22382a26}
+.desktop-reminder-banner time,.desktop-reminder-banner small {display:block;font-size:.85rem;margin:.35rem 0}
+.desktop-reminder-banner div {display:flex;justify-content:flex-end;align-items:center;gap:.75rem}
+.desktop-reminder-banner strong,.desktop-reminder-banner .reminder-context {overflow-wrap:anywhere}
+.desktop-reminder-banner .reminder-context {display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem;margin:.25rem 0;font-size:.85rem}

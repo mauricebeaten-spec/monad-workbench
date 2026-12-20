@@ -1,0 +1,12 @@
+.settings-groups.permission-groups { flex-wrap: wrap; }
+.permission-groups button { flex: 1 0 29%; }
+.permission-space { margin: 0 0 6px; color: #625c70; }
+.permission-panel h3 { margin: 0 0 8px; }
+.permission-panel .invite-result { overflow-wrap: anywhere; }
+.permission-panel .invite-result button { display: block; }
+.permission-notice { margin: 12px 0; }
+.permission-audit-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.permission-audit-list li { padding: 12px 0; border-bottom: 1px solid #e6e2ee; }
+.permission-audit-list li > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
+.permission-audit-list time, .permission-audit-list li p { color: #655d71; font-size: 12px; }
+.permission-audit-list li p { margin: 6px 0 0; overflow-wrap: anywhere; }

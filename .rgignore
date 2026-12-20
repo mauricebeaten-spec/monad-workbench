@@ -1,0 +1,11 @@
+# Keep daily code and vault search instant and clean
+06-runtime/
+99-archive/
+05-ops/backups/
+05-ops/secrets/
+node_modules/
+.venv/
+__pycache__/
+*.zip
+*.pdf
+*.docx

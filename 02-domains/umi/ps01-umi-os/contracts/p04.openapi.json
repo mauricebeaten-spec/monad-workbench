@@ -1,0 +1,899 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Monad Workbench P04 additive sync and reminder API",
+    "version": "0.4.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4318"
+    }
+  ],
+  "paths": {
+    "/api/v1/devices": {
+      "get": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      },
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "installation_id",
+                  "platform",
+                  "device_label"
+                ],
+                "properties": {
+                  "installation_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "platform": {
+                    "enum": [
+                      "WEB",
+                      "ANDROID"
+                    ]
+                  },
+                  "device_label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "description": "Optional bounded runtime metadata, validated by the same device-status service in the registration transaction",
+                    "additionalProperties": false,
+                    "properties": {
+                      "os_name": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "os_version": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "browser_or_webview": {
+                        "type": "string",
+                        "maxLength": 512
+                      },
+                      "app_build": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "notification_permission": {
+                        "enum": [
+                          "UNKNOWN",
+                          "prompt",
+                          "prompt-with-rationale",
+                          "granted",
+                          "denied"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/revoke": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/snapshots": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/snapshots/{id}": {
+      "get": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/pull": {
+      "get": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/push": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "device_id",
+                  "operations"
+                ],
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "operations": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "$ref": "#/components/schemas/SyncOperation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders": {
+      "get": {
+        "description": "Authenticated local-only READ ONLY query of stored reminders. Does not import reminder intents or run reconciliation/worker ticks. An empty list does not prove complete reminder coverage. Response shape is unchanged. Explicit device reconciliation retains its admitted write contract. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      },
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderRuleInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders/{id}": {
+      "patch": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReminderRuleInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reminders/{id}/ack": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/reminders/reconcile": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/reminders/receipt": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/reminders/status": {
+      "get": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/native-auth/grant": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/native-auth/exchange": {
+      "post": {
+        "description": "Authenticated local-only P04 route. Native auth is synthetic automation profile only.",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/pull-batch": {
+      "post": {
+        "description": "Up to five authenticated workspace cursors. Each scope retains permission-first transaction and reset semantics.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "device_id",
+                  "scopes"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "scopes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "workspace_id",
+                        "cursor"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "workspace_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "cursor": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Validation refused"
+          },
+          "401": {
+            "description": "Unauthenticated or revoked device"
+          },
+          "404": {
+            "description": "Not visible"
+          },
+          "409": {
+            "description": "Version or operation identity conflict"
+          },
+          "410": {
+            "description": "RESET_REQUIRED, SNAPSHOT_EXPIRED or GONE_PURGED"
+          }
+        }
+      }
+    },
+    "/api/v1/devices/{id}/status": {
+      "post": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Current authenticated device session only. Bounded technical metadata; denial marks installed reminders stale.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "os_name": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "os_version": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "browser_or_webview": {
+                    "type": "string",
+                    "maxLength": 512
+                  },
+                  "app_build": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "notification_permission": {
+                    "enum": [
+                      "UNKNOWN",
+                      "prompt",
+                      "prompt-with-rationale",
+                      "granted",
+                      "denied"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Status saved"
+          },
+          "400": {
+            "description": "Invalid metadata"
+          },
+          "401": {
+            "description": "Device unavailable, revoked or session mismatch"
+          }
+        }
+      }
+    },
+    "/api/v1/sync/snapshots-batch": {
+      "post": {
+        "description": "Up to five independent permission-first fixed workspace snapshots. Each first page uses its own matching cursor. No cross-workspace atomicity is claimed.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "device_id",
+                  "workspace_ids"
+                ],
+                "properties": {
+                  "device_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "workspace_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 5,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Per-workspace fixed first pages or NOT_FOUND/FORBIDDEN; continuation uses the original snapshot page endpoint"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Invalid device or session"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SyncOperation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_id",
+          "device_id",
+          "workspace_id",
+          "entity_type",
+          "entity_id",
+          "operation_type",
+          "base_version",
+          "payload",
+          "payload_hash"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "device_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entity_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "entity_type": {
+            "enum": [
+              "NOTE",
+              "CAPTURE",
+              "TASK",
+              "EVENT_SERIES"
+            ]
+          },
+          "operation_type": {
+            "enum": [
+              "CREATE",
+              "UPDATE",
+              "TRANSITION",
+              "TRASH",
+              "RESTORE"
+            ]
+          },
+          "base_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "payload_hash": {
+            "type": "string"
+          }
+        }
+      },
+      "ReminderRuleInput": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "workspace_id",
+          "anchor"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "anchor": {
+            "enum": [
+              "ABSOLUTE",
+              "PLANNED_START",
+              "DUE",
+              "EVENT_START",
+              "MUST_LEAVE",
+              "CONFIRMED_DEADLINE"
+            ]
+          },
+          "absolute_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "offset_minutes": {
+            "type": "integer",
+            "minimum": -525600,
+            "maximum": 525600
+          },
+          "base_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "importance": {
+            "enum": [
+              "NORMAL",
+              "IMPORTANT"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

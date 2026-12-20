@@ -1,0 +1,67 @@
+{
+  "valid": {
+    "source_domain": "work",
+    "codename_summary": "复核提案",
+    "due_at": "2028-02-29T23:59:59Z",
+    "deep_link": "/internal/work/tasks/77829a92-934b-4992-a99e-235b559291a0"
+  },
+  "invalid": [
+    {
+      "codename_summary": "示例客户甲"
+    },
+    {
+      "codename_summary": "单价USD100"
+    },
+    {
+      "codename_summary": "合同叁万"
+    },
+    {
+      "codename_summary": "核对预算"
+    },
+    {
+      "codename_summary": "复核提案​"
+    },
+    {
+      "extra": "file"
+    },
+    {
+      "due_at": "2027-02-29T23:59:59Z"
+    },
+    {
+      "due_at": "2026-01-01T24:00:00Z"
+    },
+    {
+      "due_at": "0000-12-01T00:00:00Z"
+    },
+    {
+      "due_at": null
+    },
+    {
+      "source_domain": "external"
+    },
+    {
+      "source_domain": "umi"
+    },
+    {
+      "deep_link": "https://invalid.example/a"
+    },
+    {
+      "deep_link": "//outside.example/"
+    },
+    {
+      "deep_link": "/internal/work/tasks/%2e%2e"
+    },
+    {
+      "deep_link": "/internal/work/tasks/77829a92-934b-4992-a99e-235b559291a0?price=20"
+    },
+    {
+      "deep_link": "/internal/work/tasks/77829a92-934b-4992-a99e-235b559291a0\n"
+    },
+    {
+      "deep_link": "/internal/work/tasks/77829a92-934b-4992-a99e-235b559291a0#name"
+    },
+    {
+      "deep_link": "/internal/external/tasks/77829a92-934b-4992-a99e-235b559291a0"
+    }
+  ]
+}

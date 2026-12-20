@@ -1,0 +1,20 @@
+\set ON_ERROR_STOP on
+-- New, dedicated, empty database only. This file never creates or connects to another database.
+BEGIN;
+SET LOCAL search_path = pg_catalog, pg_temp;
+DO $$
+BEGIN
+    IF current_database() <> 'umi_core' THEN
+        RAISE EXCEPTION 'Requires a new dedicated umi_core database';
+    END IF;
+    IF EXISTS (SELECT FROM pg_largeobject_metadata) OR EXISTS (SELECT FROM pg_default_acl)
+       OR EXISTS (SELECT FROM pg_database d, aclexplode(d.datacl) a
+                  WHERE d.datname=current_database() AND a.grantee NOT IN (0, d.datdba)) THEN
+        RAISE EXCEPTION 'Refuses preexisting large objects or extra grants';
+    END IF;
+    PERFORM set_config('kernel.install_for', 'umi', true);
+    EXECUTE format('REVOKE ALL ON DATABASE %I FROM PUBLIC', current_database());
+END $$;
+\ir shared/primary_keys.sql
+\ir umi/schema_v1.sql
+COMMIT;

@@ -1,0 +1,109 @@
+.umi-task-groups,.umi-task-cluster,.umi-cluster-rows {display:grid;gap:5px;min-width:0}
+.umi-task-groups {gap:8px}
+.umi-task-cluster {padding:5px 0;border-bottom:1px solid var(--mwb-glass-border)}
+.umi-task-cluster .mwb-cluster-toggle {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:8px 10px;border-radius:11px;background:#f3eff9;border:1px solid #e2dbea;text-align:left;color:#463a5e}
+.umi-task-cluster .mwb-cluster-toggle strong,.umi-task-cluster .mwb-cluster-toggle small {display:block}
+.umi-task-cluster .mwb-cluster-toggle small,.umi-cluster-action,.umi-source-link {font-size:12px}
+.umi-task-cluster .mwb-cluster-toggle small {margin-top:3px;color:#62586e}
+.umi-cluster-action {color:#604994}
+.umi-source-link {justify-self:end;padding:4px 8px;color:#574082}
+.umi-cluster-rows {padding-left:5px}
+.umi-task-groups .umi-task {display:flex;align-items:center;gap:8px;width:100%;text-align:left;min-height:52px;padding:8px 6px 8px 12px}
+.umi-task .mwb-ref-code {margin-left:3px}
+.umi-task .mwb-row-meta {display:flex;flex-wrap:wrap;gap:3px 7px;color:#635a6c;font-size:11.5px}
+.umi-task .mwb-status-pill {white-space:normal;text-align:right;max-width:42%}
+.umi-source-guide .mwb-drawer-body {padding:16px 20px}
+.umi-source-guide header button {min-width:48px;min-height:44px;white-space:nowrap;flex:none}
+.umi-copy-buffer {position:fixed!important;left:-10000px!important;top:0!important;}
+.umi-today-inbox {margin:12px 0 0;border-top:1px solid var(--mwb-glass-border);padding:10px 0 0;list-style:none}
+.umi-today-inbox h3 {font:600 15px var(--dt-serif);margin:0 0 6px}
+/* Desk names stay in dock order while the verdict below follows the selected desk. */
+.umi-fleet-rows {display:grid;gap:1px}
+.umi-fleet-rows button {display:flex;gap:6px;align-items:center;justify-content:space-between;min-height:38px;padding:4px 5px;color:var(--mwb-ink);border-radius:7px}
+.umi-fleet-rows button:hover {background:#f1edf7}
+.umi-fleet-rows .mwb-status-pill {font-size:11.5px;white-space:normal;text-align:right}
+.umi-board .umi-fleet-card .umi-card-body {padding-top:6px}
+.umi-watch-strip>span:first-child {flex-wrap:wrap;text-align:left}
+.umi-watch-lead {font-size:12px;line-height:1.45;color:#71501a}
+.umi-watch-lead.is-alert {color:#943845}
+.umi-watch-detail {display:grid;grid-template-columns:minmax(0,1fr);gap:13px;min-width:0;font-variant-numeric:tabular-nums}
+.umi-watch-switch {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.umi-drawer .umi-watch-detail .umi-watch-switch button[class] {
+  display:grid;gap:2px;background:transparent;color:#484153;line-height:1.4;font-size:14px;
+  justify-items:center;align-content:center;min-height:54px;padding:4px 1px;border:1px solid transparent
+}
+@media(hover:hover){.umi-drawer .umi-watch-detail .umi-watch-switch button:hover {background:#f0ebf8}}
+.umi-drawer .umi-watch-detail .umi-watch-switch button[aria-pressed=true] {background:#fffdff;border-color:#b9a9d2;box-shadow:inset 0 -2px #79619e,0 2px 6px #3a22570a;color:#3b284e;font-weight:600}
+.umi-watch-switch button:focus-visible,.umi-watch-detail button:focus-visible {outline:2px solid #64489a;outline-offset:1px}
+.umi-watch-switch small {font-size:11.5px;color:#655d71;font-weight:400}
+.umi-watch-switch .is-warn small {color:#815511}
+.umi-watch-switch .is-alert small {color:#9b3042;font-weight:600}
+.umi-watch-switch .is-ok small {color:#2e6757}
+.umi-drawer .umi-watch-detail .umi-watch-verdict {
+  --watch-rule:#8979a2;display:grid;gap:6px;padding:12px 14px;border-radius:4px 13px 13px 4px;
+  border:1px solid #e8e2ee;border-left:3px solid var(--watch-rule);background:#fffefd;
+}
+.umi-watch-detail .umi-watch-verdict.is-alert {--watch-rule:#ae4453;background:#fffafa}
+.umi-watch-detail .umi-watch-verdict.is-warn {--watch-rule:#b78333;background:#fffdf8}
+.umi-watch-detail .umi-watch-verdict.is-ok {--watch-rule:#40876e}
+.umi-watch-detail .umi-growth-checks {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:1px 0;
+  padding:7px 0;border-block:1px solid #e8e3ec;gap:0
+}
+.umi-growth-checks>div {display:flex;align-items:center;flex-wrap:wrap;gap:1px 9px;padding-inline-end:12px}
+.umi-growth-checks>div+div {border-inline-start:1px solid #e2dceb;padding-inline:12px 0}
+.umi-watch-detail .umi-growth-checks dt {font:500 13px/1.5 var(--dt-sans);color:#51495d}
+.umi-watch-detail .umi-growth-checks dd {
+  margin:0 0 0 auto;display:flex;align-items:center;gap:6px;color:#875411;
+  font:600 13px/1.5 var(--dt-sans);font-variant-numeric:tabular-nums
+}
+.umi-growth-checks dd::before {content:"";box-sizing:border-box;width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%}
+.umi-watch-detail .umi-growth-checks dd[data-check="online"] {color:#20664f}
+.umi-growth-checks dd[data-check="online"]::before {background:currentColor}
+.umi-watch-detail .umi-growth-checks dd[data-check="unready"] {color:#9b3042}
+.umi-growth-checks dd[data-check="unready"]::before {border-radius:1px;transform:rotate(45deg)}
+@media(max-width:440px){
+  .umi-growth-checks>div {align-items:flex-start;flex-direction:column}
+  .umi-watch-detail .umi-growth-checks dd {margin-inline:0}
+  .umi-watch-detail .umi-growth-checks dt {font-size:12px}
+}
+.umi-watch-verdict .umi-inspection {color:#292435}
+.umi-watch-verdict p,.umi-fleet-alerts {margin:0;line-height:1.55;font-size:13px;color:#584f63}
+.umi-fleet-alerts {display:flex;gap:2px 14px;flex-wrap:wrap;padding:0;list-style:none;color:#352c3d}
+.umi-drawer .umi-watch-detail .umi-watch-open {margin-top:3px;justify-self:start;background:#f5f1fb;color:#513782;border:1px solid #dcd1eb;font-size:13px;font-weight:600}
+.umi-drawer .umi-watch-detail .umi-watch-open:hover {background:#eae3f7}
+.umi-watch-detail .umi-fleet-facts,.umi-watch-detail .umi-fleet-metrics {margin:0;display:grid;gap:10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));border:none;border-radius:0;background:none;padding:0 2px}
+.umi-watch-detail dt,.umi-watch-detail dd,.umi-watch-evidence p,.umi-watch-evidence h4 small {font-size:12px;color:#655c71;margin:0;line-height:1.5;overflow-wrap:anywhere}
+.umi-watch-detail dd {font-size:13.5px;color:#2d2638;margin-top:1px}
+.umi-watch-detail dd small {font-size:12px;color:#60556c}
+.umi-drawer .umi-watch-detail dd time,.umi-states .mwb-status-pill b.mwb-num {font-family:var(--dt-sans);font-variant-numeric:lining-nums tabular-nums}
+.umi-drawer .umi-watch-detail dd time {font-size:13px;letter-spacing:-.1px;word-break:keep-all}
+.umi-watch-evidence {border-top:1px solid #ddd5e5;padding-top:11px}
+.umi-watch-detail .umi-watch-evidence h4 {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 7px;font-size:15px}
+.umi-watch-evidence h4 small {font-family:var(--dt-sans);font-weight:400}
+.umi-watch-detail .umi-watch-evidence p {margin:4px 0 10px;font-size:12.5px;line-height:1.5}
+.umi-watch-detail .umi-fleet-metrics {grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 12px 12px;border:1px solid #e7e0ed;background:#ffffffc9;border-radius:12px}
+.umi-watch-detail .umi-fleet-metrics dd {font-size:14px;font-weight:550}
+.umi-watch-detail .umi-fleet-metrics dd.is-unknown {color:#795718;font-weight:400}
+@media(max-width:640px){
+  .umi-task-groups .umi-task {flex-wrap:wrap}
+  .umi-watch-detail {gap:10px}
+  .umi-drawer .umi-watch-detail .umi-watch-verdict {padding:10px 11px}
+  .umi-drawer .umi-watch-detail .umi-watch-open {width:100%}
+  .umi-watch-detail .umi-fleet-metrics {gap:9px 5px;padding:9px}
+  .umi-watch-detail .umi-fleet-metrics dd {font-size:13px}
+  .umi-drawer .umi-watch-detail dd time {font-size:12.5px}
+  .umi-watch-detail dt {font-size:11.5px}
+}
+@media(max-width:374px){
+  .umi-watch-switch {gap:2px}
+  .umi-drawer .umi-watch-detail .umi-watch-switch button[class] {font-size:13px}
+  .umi-watch-detail .umi-fleet-facts {gap:7px}
+  .umi-drawer .umi-watch-detail dd time {font-size:12px;letter-spacing:-.15px}
+  .umi-watch-detail .umi-fleet-metrics {grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px}
+  .umi-watch-detail .umi-fleet-metrics>div:last-child {grid-column:1/-1}
+  .umi-watch-lead {font-size:11.5px}
+  .app-shell.today-shell .umi-watch-strip>span:first-child {gap:2px 5px}
+  .app-shell.today-shell .umi-watch-strip>span:first-child>svg {display:none}
+}
+@media(forced-colors:active){.umi-drawer .umi-watch-detail .umi-watch-switch button[aria-pressed=true]{border:2px solid Highlight}}

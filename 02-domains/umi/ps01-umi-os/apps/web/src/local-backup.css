@@ -1,0 +1,10 @@
+.local-backup {
+    margin-block: 1rem;
+    padding: .85rem 1rem;
+    border: 1px solid rgba(108, 82, 138, .16);
+    border-radius: .8rem;
+    background: rgba(255, 255, 255, .48);
+}
+.local-backup h3 { margin: 0 0 .65rem; }
+.local-backup .setting-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.local-backup p { margin: .55rem 0 0; }

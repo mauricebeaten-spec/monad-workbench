@@ -1,0 +1,64 @@
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+
+# Dependencies & Build artifacts
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.local*
+
+# Secrets & Local Env (NEVER commit)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+05-ops/secrets/*
+!05-ops/secrets/README.md
+!05-ops/secrets/.gitkeep
+!05-ops/secrets/*.example.json
+
+# Backups (real dumps stored off-host / encrypted, never in Git)
+05-ops/backups/umi-pg/*
+!05-ops/backups/umi-pg/.gitkeep
+05-ops/backups/*.gpg
+05-ops/backups/*.age
+05-ops/backups/*.enc
+05-ops/backups/*.dump
+05-ops/backups/*.sql.gz
+05-ops/backups/*.zst
+
+# Runtime sandboxes, logs & cache
+06-runtime/cache/*
+!06-runtime/cache/.gitkeep
+!06-runtime/cache/umi-foundation/
+06-runtime/cache/umi-foundation/*
+!06-runtime/cache/umi-foundation/tools/
+!06-runtime/cache/umi-foundation/tools/*
+06-runtime/logs/*
+!06-runtime/logs/.gitkeep
+06-runtime/shadow/*
+!06-runtime/shadow/.gitkeep
+06-runtime/desktop-apps/*
+!06-runtime/desktop-apps/.gitkeep
+06-runtime/*.exe
+06-runtime/*.ico
+
+# Local personal vault notes & binary archives
+*.zip
+*.tar.gz
+!06-runtime/cache/umi-foundation/tools/*.tar.gz
+*.7z
+*.tgz
+04-vault/umi/02-decision-logs/*.md
+04-vault/umi/Umi-归档/

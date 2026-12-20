@@ -1,0 +1,41 @@
+/* P01 review: preserve the quiet palette while keeping text readable for
+   sustained Windows use. Functional targets remain at least 44px. */
+:root{--muted:#67616f}
+.eyebrow,.section-caption,.search-trigger,.breadcrumb,.top-actions,.draft-label,
+.section-description,.mini-label,.commitment-time small,.commitment p,.count,
+.notes-toolbar small,.note-copy>span,.visibility-label,.row-date,.add-row,
+.page-footer,.local-status,.profile small,.form-hint,.form-actions>span,
+.settings-profile p,.login-foot,.login-help,.empty-notes p,.quiet-empty,
+.space-shortcuts button,.bottom-nav button{color:#6b6077}
+.section-caption,.local-status,.profile small,.draft-label,.page-footer,
+.mini-label,.count,.row-date,.form-actions>span,.login-foot,.login-help,
+.commitment-time small{font-size:12px}
+.sidebar nav button{font-size:14px;color:#675a79}
+.sidebar nav button.active{color:#594095}
+.space-section select{font-size:14px}
+.space-shortcuts button{min-height:44px;font-size:13px}
+.space-hint{font-size:12px;color:#6b6077;line-height:1.7;padding:4px 12px;margin:0}
+.profile strong{font-size:14px}.profile small{font-size:11px}
+.avatar{color:#624777}.empty-notes h3{color:#675775}
+.crumb-slash{color:#6b6077}
+.sidebar-brand .mobile-close{width:44px;min-width:44px}
+.page-heading p,.section-description,.notes-toolbar,.commitment p,
+.note-copy>span,.visibility-label,.add-row,.form-hint{font-size:13px}
+.note-copy strong,.commitment h3{font-size:15px;font-weight:550}
+.note-copy>span{margin-top:8px;line-height:1.5}
+.note-row{min-height:82px}.notes-toolbar small{font-size:12px}
+.demo-badge{color:#76613f;background:#f4efe5;font-size:12px}
+.commitment{min-height:161px}.commitment h3{line-height:1.65}
+.commitment-time small{font-size:11px}.mini-label{font-size:12px}
+.search-trigger kbd,.add-row span{font-size:11px;color:#6b6077}
+.empty-notes p,.empty-notes .text-button,.quiet-empty{font-size:14px}
+.notes-loading{padding:40px 10px;color:#67616f;font-size:14px;animation:reveal .16s}
+.primary,.secondary,.text-button,.icon-button,.note-row,.sidebar nav button{transition:background-color .16s,color .16s,box-shadow .16s}
+.note-copy>span,.page-heading p,.commitment p{font-size:14px}
+.login-brand small,.invite-result p,.member-id{color:#6b6077}
+input::placeholder,textarea::placeholder{color:#756b7e;opacity:1}
+dialog{margin:auto;animation:reveal .16s ease-out}
+@keyframes reveal{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.page-heading p,.section-description,.commitment p,.note-copy>span{font-size:13px}.section-heading h2{font-size:16px}.commitment{min-height:115px;padding:15px 13px;gap:12px}.commitment h3{font-size:14px}.commitment-time{min-width:63px;font-size:19px}.commitment-time small{font-size:10px}.demo-badge{font-size:11px}.visibility-label{font-size:0}.bottom-nav button{font-size:11px;min-width:58px;min-height:48px}.breadcrumb{font-size:12px}.page-heading h1{font-size:24px}.page-footer{font-size:11px;line-height:1.8}.form-hint{font-size:12px}.login-help{font-size:11px}.workspace-main{padding-bottom:108px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:767px){.commitment{min-height:92px;padding:12px 13px}.commitment p{font-size:12px}.page-heading>.primary{margin-top:13px}.page-heading{margin-bottom:24px}}

@@ -1,0 +1,10 @@
+# Preserve exact raw bytes for SHA-256 pinned build inputs, recovery verifiers, receipts, and audit evidence.
+*.sh text eol=lf
+/01-kernel/local-recovery/** -text
+/01-kernel/ssot-schemas/** -text
+/02-domains/umi/ps01-umi-os/db/migrations/*.sql -text
+/02-domains/umi/ps01-umi-os/local/d362/*.sql -text
+/02-domains/umi/ps01-umi-os/ops/linux/** -text
+/05-ops/backups/drill-reports/** -text
+/05-ops/scripts/** -text
+/06-runtime/cache/umi-foundation/tools/** -text

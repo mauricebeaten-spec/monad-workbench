@@ -1,0 +1,9 @@
+export const offlineKinds=['NOTE','CAPTURE','TASK','EVENT_SERIES'] as const;
+export type SyncOperation={operation_id:string;device_id:string;workspace_id:string;entity_type:string;entity_id:string;operation_type:'CREATE'|'UPDATE'|'TRANSITION'|'TRASH'|'RESTORE';base_version:number|null;payload:Record<string,any>;payload_hash:string;client_created_at?:string};
+export type SyncRecord={id:string;workspace_id:string;record_kind:string;row_version:number;sensitivity:string;title:string;content:string;visibility:string;data:Record<string,any>;created_by?:string;created_at?:string;updated_at?:string};
+export type SyncChange={type:'UPSERT';record:SyncRecord}|{type:'REMOVE';entity_id:string};
+export type SyncConflict={error:'VERSION_CONFLICT';entity_id:string;base_version:number|null;server_version:number;server_deleted:boolean;server:SyncRecord|null;conflicting_fields:string[];resolution_options:readonly string[]};
+export type SyncResult={status:'APPLIED'|'DUPLICATE';entity_id:string;requested_entity_id:string;row_version:number}|{status:'CONFLICT'|'REJECTED'|'DEPENDENCY_BLOCKED';error:string;http_status:number;conflict?:SyncConflict};
+export const reminderAnchors=['ABSOLUTE','PLANNED_START','DUE','EVENT_START','MUST_LEAVE','CONFIRMED_DEADLINE'] as const;
+export type ReminderAnchor=typeof reminderAnchors[number];
+export type DeliveryState='QUEUED'|'SUBMITTED'|'DEVICE_REPORTED'|'FAILED'|'UNKNOWN';

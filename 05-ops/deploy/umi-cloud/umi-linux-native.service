@@ -1,0 +1,32 @@
+[Unit]
+Description=Umi private workbench (native Linux, PostgreSQL 17)
+After=network.target postgresql.target umi-c02-inbox-postgresql.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=umi
+Group=umi
+WorkingDirectory=/opt/monad/02-domains/umi/ps01-umi-os
+ExecStart=/opt/node/bin/node --import tsx local/linux-native-start.mjs
+EnvironmentFile=/etc/umi/native.env
+Environment=STORAGE_BACKEND=local MWB_PROFILE=e2e MWB_P04_TEST_APPROVAL=app48 MWB_E2E_WEB_PORT=60443 MWB_DAILY_MODE=1 MWB_DAILY_CORE_WRITES=1
+Environment=TSX_DISABLE_CACHE=1 NODE_DISABLE_COMPILE_CACHE=1 BETTER_AUTH_TELEMETRY=false
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/umi-native/store /var/lib/umi-native/document-objects /var/lib/umi-personal/c02-state /var/lib/umi-personal/vault/Umi-归档 /opt/monad/02-domains/umi/ps01-umi-os/.local
+KillMode=mixed
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

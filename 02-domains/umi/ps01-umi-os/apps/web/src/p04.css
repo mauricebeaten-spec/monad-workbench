@@ -1,0 +1,33 @@
+.sync-view{max-width:940px}.sync-view h2{margin-top:24px}.sync-view article{border-bottom:1px solid var(--border,#e5e1ed);padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sync-view form{display:grid;gap:12px;max-width:560px}.sync-view label{display:grid;gap:6px}.sync-view input,.sync-view select{min-height:40px;border:1px solid #d9d3e7;border-radius:8px;padding:8px;background:#fff;color:#24212b;max-width:100%;min-width:0}.sync-view pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}.sync-view .sync-conflict{display:block}.sync-view button{min-height:40px}.sync-view time,.sync-view small{color:#635b70}.sync-view h4{margin-bottom:4px}@media(max-width:600px){.sync-view article{align-items:flex-start;flex-direction:column}.sync-view form{width:100%}}
+
+.reminder-rule-list .reminder-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.reminder-rule-copy { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.reminder-rule-summary {
+  margin: 0;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.reminder-rule-meta, .reminder-rule-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.reminder-rule-meta { color: var(--muted); font-size: .875rem; }
+.reminder-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 16px;
+  margin: 12px 0;
+}
+.reminder-fields dt { color: var(--muted); font-size: .875rem; }
+.reminder-fields dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .reminder-rule-list .reminder-rule { grid-template-columns: minmax(0, 1fr); }
+}

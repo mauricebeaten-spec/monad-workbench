@@ -1,0 +1,129 @@
+.app-shell .knowledge :is(.ed-files,.ed-versions ul) { list-style: none; margin: 10px 0 18px; padding: 0; }
+.app-shell .knowledge :is(.ed-files,.ed-versions) li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px 12px;
+    align-items: center;
+    border-top: 1px solid #ebe6f1;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #655e73;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 0;
+    margin: 0;
+}
+.app-shell .knowledge :is(.ed-files,.ed-versions) li button {
+    padding: 6px;
+    min-height: 44px;
+    min-width: 0;
+    text-align: start;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    background: transparent;
+    border-color: transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.app-shell .knowledge .ed-files li button:first-child { font-weight: 600; color: #342d49; font-size: 15px; }
+.app-shell .knowledge :is(.ed-files,.ed-versions) li button[aria-current] { color: #553999; background: #f6f2fc; font-weight: 650; }
+.app-shell .knowledge :is(.ed-files,.ed-versions) li button:hover:enabled { background: #f5f3fa; text-decoration: underline; text-underline-offset: .22em; }
+.app-shell .knowledge .ed-versions { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; }
+.app-shell .knowledge .ed-versions h3 { font-size: 17px; line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.ed-versions > :is(ul,p) { grid-column: 1 / -1; }
+.app-shell .knowledge .ed-versions ul { margin-block: 0 12px; }
+.app-shell .knowledge .ed-versions li { grid-template-columns: minmax(72px, auto) minmax(0,1fr) auto; }
+.app-shell .knowledge .ed-versions li button { color: #553999; }
+.ed-versions li span { color: #4f4765; margin-inline-end: 10px; font-weight: 600; }
+.app-shell .knowledge .ed-problem { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; line-height: 1.8; color: #843548; }
+.app-shell .knowledge .ed-problem, .ed-versions :is(h3,button), .ed-tools, .ed-reading .dr-pages, .ed-sheet {
+    scroll-margin-block: 80px 86px;
+}
+.app-shell .knowledge article.ed-sheet {
+    display: block;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+}
+.app-shell .knowledge section.ed-reading { margin: 0; max-width: 46rem; margin-inline: auto; container-type: inline-size; }
+.ed-reading .dr-text { margin: 0; border: none; padding: 0; }
+.ed-reading .dr-pages:not([hidden]) { gap: 0; }
+.ed-reading :is(.dr-fragment,.dr-pages,.dr-anchor):focus { outline: none; }
+.ed-reading .dr-fragment:focus-visible, .ed-tools:focus-visible, .ed-reading .dr-pages:focus-visible .ed-rail {
+    outline: 2px solid #8065bd; outline-offset: -2px;
+}
+.ed-reading .dr-text :is(.dr-anchor,.dr-fragment,.dr-paging button) { scroll-margin-block: 184px 84px; }
+.ed-reading .ed-rail {
+    position: sticky;
+    top: 64px;
+    z-index: 3;
+    background: #fff;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--dr-line);
+}
+.ed-band { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 6px; align-items: center; border-top: 1px solid var(--dr-line); padding-block: 5px; }
+.ed-caption { display: grid; align-content: center; font-size: 12px; color: var(--dr-quiet); text-align: center; line-height: 1.6; }
+.ed-caption strong { font-size: 15px; font-weight: 600; color: #2e2540; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-rail > .dr-paging { justify-content: center; background: #f8f6fc; border-radius: 10px; gap: 4px 10px; }
+.ed-reading .dr-link > span { flex-shrink: 0; }
+.ed-reading .dr-jump-count { font-variant-numeric: tabular-nums; }
+.ed-reading .dr-pages > .dr-paging { margin-top: 8px; border-top: 1px solid var(--dr-line); padding-top: 5px; }
+.ed-reading .dr-fragment {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0,1fr);
+    align-items: start;
+    gap: 8px 18px;
+    border-bottom: 1px solid #f1eff5;
+    padding: 12px 10px;
+}
+.ed-reading .dr-fragment .dr-meta { display: grid; line-height: 1.7; margin: 0; gap: 0 6px; }
+.ed-reading .dr-meta > span:first-child { color: inherit; font-weight: 570; }
+.ed-reading .dr-meta > span { text-wrap: pretty; }
+.ed-reading .dr-meta > span + span { font-weight: normal; }
+.ed-reading .dr-fragment p { line-height: 1.85; color: #302b3f; font-size: 16px; }
+.ed-reading .dr-fragment[aria-current] { border-radius: 0 10px 10px 0; background-color: #f6f2fc; }
+.ed-reading [aria-current] .dr-meta { color: #58369c; font-weight: 650; }
+.ed-reading .dr-fragment .dr-range { background: #ffedc4; color: #302333; padding-block: 1px; }
+.ed-reading .dr-empty { padding-block: 16px; font-size: 14px; }
+.ed-tools { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; padding: 20px 0; align-items: center; border-top: 1px solid #e5dfed; }
+.ed-tools > :not(.ed-context,.ed-resume) { grid-column: 1 / -1; min-width: 0; }
+.ed-tools > button:not(.ed-resume) { justify-self: start; }
+.ed-context h3 { margin: 0; font-size: 17px; line-height: 1.55; }
+.app-shell .knowledge .ed-context p { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: #645973; }
+.ed-extra > summary { cursor: pointer; padding: 14px 6px; color: #553999; font-weight: 600; }
+.ed-tools .document-draft, .ed-tools .document-draft > * { min-width: 0; }
+.ed-tools .document-draft select { width: 100%; min-width: 0; }
+@container (max-width: 36rem) {
+    .ed-reading .dr-fragment { grid-template-columns: minmax(0,1fr); gap: 3px; padding: 12px 8px; }
+    .ed-reading .dr-fragment .dr-meta { display: flex; gap: 0 5px; }
+    .ed-reading .dr-meta > span + span::before { content: '·'; margin-inline-end: 5px; }
+    .ed-reading .dr-fragment p { line-height: 1.78; }
+    .ed-reading .dr-paging { gap: 2px; }
+    .app-shell .knowledge .ed-reading .ed-band button { padding: 0 3px; font-size: 13px; }
+    .ed-caption strong { font-size: 14px; }
+    .ed-caption span { font-size: 11px; }
+}
+@container (max-width: 22rem) {
+    .ed-reading .dr-paging button > span:not(.dr-back,.dr-next) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .app-shell .knowledge .ed-reading .dr-pages .dr-paging .dr-link { padding: 0 2px; font-size: 13px; }
+    .ed-band { gap: 2px; }
+}
+@media (max-height: 540px) {
+    .ed-reading .ed-rail { position: static; }
+    .ed-reading .dr-text :is(.dr-anchor,.dr-fragment,.dr-paging button) { scroll-margin-block: 68px 72px; }
+}
+.ed-file-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-shell .knowledge :is(.ed-file-actions,.ed-problem) button { min-height: 44px; }
+.app-shell .knowledge .ed-problem { padding: 12px 14px; background: #fff7f1; border-left: 3px solid #b46b3c; margin-block: 10px; }
+.app-shell .knowledge .ed-tools[hidden] { display: none; }
+.app-shell .knowledge .ed-tools :is(button,summary) { min-height: 44px; }

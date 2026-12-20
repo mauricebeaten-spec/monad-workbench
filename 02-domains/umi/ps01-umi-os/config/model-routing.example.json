@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "mode": "FAKE",
+  "production_endpoint": null,
+  "endpoint_template": "https://{BAILIAN_WORKSPACE_ID}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "roles": {
+    "AI_FAST": {
+      "candidate_model": "qwen3.8-flash",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "structured_text",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S02",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "0.8",
+        "output": "2.7"
+      }
+    },
+    "AI_STANDARD": {
+      "candidate_model": "qwen3.7-plus",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "structured_text",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S03",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "2",
+        "output": "8"
+      },
+      "price_scope": "input <= 256K; application default cap is far lower"
+    },
+    "AI_REASONING": {
+      "candidate_model": "deepseek-v4-pro",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "structured_text",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S04",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "12",
+        "output": "24"
+      }
+    },
+    "AI_MULTIMODAL_HIGH": {
+      "candidate_model": "qwen3.8-max",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "vision",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S05",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "12",
+        "output": "36"
+      }
+    },
+    "AI_OCR": {
+      "candidate_model": "qwen3.5-ocr",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "ocr",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S06",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "0.5",
+        "output": "2"
+      }
+    },
+    "AI_ASR": {
+      "candidate_model": "qwen3-asr-flash",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "asr",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S07",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_price_cny_per_second": "0.00022"
+    },
+    "AI_EMBEDDING": {
+      "candidate_model": "qwen3.7-text-embedding-flash",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "embedding",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S08",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "0.125",
+        "output": "0"
+      },
+      "dimension": 1024
+    },
+    "AI_RERANK": {
+      "candidate_model": "qwen3.7-text-rerank",
+      "provider": "ALIYUN_BAILIAN",
+      "region": "cn-beijing",
+      "approved_inference_scope": "PENDING_CONFIRMATION",
+      "interface_family": "rerank",
+      "enabled": false,
+      "live_availability": "NOT_TESTED",
+      "source_id": "S09",
+      "price_verified_on": "2026-09-12",
+      "requires_live_grant": true,
+      "automatic_upgrade": false,
+      "fallback_outside_approved_region": false,
+      "reference_list_price_cny_per_million": {
+        "input": "0.5",
+        "output": "0"
+      }
+    }
+  },
+  "web_search": {
+    "enabled": false,
+    "product": "BUILT_IN_NOT_MCP",
+    "strategy": "turbo",
+    "reference_cny_per_1000": "3",
+    "source_id": "S17",
+    "verified_on": "2026-09-12",
+    "max_provider_requests_per_job": 1,
+    "source_required": true,
+    "agent_strategy_allowed": false
+  }
+}

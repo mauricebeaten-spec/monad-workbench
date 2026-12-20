@@ -1,0 +1,17 @@
+packages:
+  - apps/*
+  - packages/*
+strictPeerDependencies: true
+autoInstallPeers: false
+engineStrict: true
+saveExact: true
+storeDir: ../../../06-runtime/cache/umi/store
+cacheDir: ../../../06-runtime/cache/umi/pnpm-cache
+stateDir: ../../../06-runtime/cache/umi/state
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
+minimumReleaseAgeExclude:
+  - pg-boss@12.33.1
+allowBuilds:
+  esbuild: true
+  '@tailwindcss/oxide': true

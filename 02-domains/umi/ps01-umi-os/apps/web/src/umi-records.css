@@ -1,0 +1,9 @@
+.umi-saved-record { padding: 8px 14px 12px; }
+.umi-saved-record h4, .umi-record-facts, .umi-record-facts dd { margin: 0; }
+.umi-saved-record h4 button { min-height: 44px; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; padding: 2px 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.umi-saved-record h4 button span { color: #57456f; }
+.umi-record-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.umi-record-facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.umi-step-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.umi-step-choices button { min-height: 44px; }
+.umi-step-choices button[aria-current=step] { border-color: #655083; background: #ebe4f5; color: #422e61; }

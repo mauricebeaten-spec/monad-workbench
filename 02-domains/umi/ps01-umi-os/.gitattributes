@@ -1,0 +1,12 @@
+# D362 verifies the original bytes of migrations and shipped runtime assets.
+/apps/** -text
+/packages/** -text
+/local/** -text
+/config/** -text
+/contracts/** -text
+/db/** -text
+/ops/** -text
+/*.json -text
+/*.yaml -text
+/*.bat -text
+/*.cmd -text

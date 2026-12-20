@@ -1,0 +1,36 @@
+@import './document-results.css';
+@import './edition-reader.css';
+
+.knowledge { max-width: 58rem; margin-block: 1rem 2rem; }
+.knowledge-tabs { display:flex; gap:.25rem; flex-wrap:wrap; margin-block:1rem; border-bottom:1px solid #dedee5; }
+.knowledge-tabs button { border:0; background:transparent; color:inherit; padding:.48rem .75rem; border-bottom:2px solid transparent; }
+.knowledge-tabs button[aria-selected=true] { border-bottom-color:currentColor; font-weight:650; color:#405d56; }
+.knowledge .document-draft { display:grid; gap:.65rem; }
+.document-draft textarea { width:100%; min-height:6rem; }
+.search-results [role=option][aria-selected=true] { background:#edf4ef; outline:1px solid #a5bcae; outline-offset:-1px; }
+.knowledge form, .knowledge article { display:grid; gap:.7rem; margin-block:1rem; padding:1rem; border:1px solid #d8dedb; border-radius:.6rem; background:#fff; }
+.knowledge label { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; }
+.knowledge :is(input,select,button) { max-width:100%; min-height:2.2rem; }
+.knowledge form button { justify-self:start; }
+.knowledge li { margin-block:.4rem; overflow-wrap:anywhere; }
+.knowledge-fragment p { margin:.25rem 0 .7rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.knowledge-overview { display:grid; gap:.7rem; }
+.knowledge-overview > button { justify-self:start; }
+.knowledge-overview-list { list-style:none; margin:0; padding:0; }
+.knowledge .knowledge-overview-row, .knowledge .knowledge-space-status {
+    display:flex; align-items:center; gap:.65rem; margin:0; padding:.4rem 0; border-bottom:1px solid #e6e2e9;
+}
+.knowledge-overview-row button { min-width:0; overflow-wrap:anywhere; text-align:left; background:transparent; color:inherit; border:0; padding:.3rem .15rem; }
+.knowledge-overview-row button:hover { text-decoration:underline; }
+.knowledge-overview-row .dt-space-pill { flex:none; margin-inline-start:auto; }
+.knowledge-overview-list > .knowledge-empty:not(:only-child) { display:none; }
+.knowledge-options > div { display:grid; gap:.65rem; padding-block:.75rem .25rem; }
+.knowledge-options > summary { cursor:pointer; font-weight:600; }
+.knowledge-destination, .note-knowledge-form { display:grid; min-width:0; gap:1rem; padding:1rem; }
+.knowledge-destination label, .note-knowledge-form fieldset, .note-knowledge-form label { display:grid; min-width:0; gap:.4rem; }
+.note-knowledge-form fieldset { padding:0; margin:0; border:0; gap:.75rem; }
+.knowledge-destination select, .note-knowledge-form :is(input,select,textarea) { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+.knowledge-destination button, .note-knowledge-form > button { justify-self:start; }
+.app-shell .knowledge .document-draft label:has(>input[type="checkbox"]) { display:inline-flex; flex-wrap:nowrap; align-items:center; gap:.45rem; justify-self:start; }
+.app-shell .knowledge .document-draft label > input[type="checkbox"] { width:1.05rem; height:1.05rem; min-width:1.05rem; min-height:1.05rem; max-width:1.05rem; flex:0 0 auto; margin:0; }

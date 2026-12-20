@@ -1,0 +1,259 @@
+/* Personal workspace */
+.app-shell .p03-workbench > .p03-tabs {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+  margin-block: 0 18px;
+}
+
+.app-shell .p03-workbench .p03-boundary {
+  padding: 12px 15px;
+  border: 1px solid #e4dcf1;
+  border-inline-start: 3px solid #7c63c4;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8f5fdeb, #f2eef9cf);
+  color: #5e516d;
+}
+
+.app-shell .p03-boss-group {
+  padding: 16px 20px;
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: var(--mwb-radius);
+  background: var(--mwb-glass);
+  box-shadow: var(--mwb-glass-shadow);
+}
+
+.app-shell .p03-boss-group h3 { margin: 0 0 8px; }
+.app-shell .p03-boss-group article:last-child { border-bottom: 0; }
+.app-shell .p03-boss-group h3 span {
+  background: #eee8f8;
+  color: var(--mwb-iris);
+  font: 500 .8125rem/1.5 var(--dt-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell :is(.knowledge, .sync-view) {
+  min-width: 0;
+  color: var(--mwb-ink);
+  overflow-wrap: anywhere;
+}
+
+.app-shell :is(.p03-workbench, .p03-detail, .p03-boss-group, .sync-view, .knowledge) :is(h2, h3) {
+  color: #2d2737;
+  font-family: var(--dt-serif);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.app-shell .knowledge .learning-buttons button[aria-pressed="true"] {
+  border-color: #cdbfe5;
+  background: #eee8f8;
+  color: var(--mwb-iris);
+}
+
+.app-shell .p03-detail input[type="checkbox"] {
+  accent-color: var(--mwb-iris);
+}
+.app-shell .p03-fields .check-label {
+  min-height: 44px;
+  align-items: center;
+}
+
+/* Sync and reminders */
+.app-shell .sync-view,
+.app-shell .sync-view :is(form, .reminder-rule-list),
+.app-shell .desktop-reminder-banner {
+  padding: 16px 20px;
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: var(--mwb-radius);
+  background: var(--mwb-glass);
+  box-shadow: var(--mwb-glass-shadow);
+}
+
+.app-shell .sync-view {
+  width: min(100%, 940px);
+  font-variant-numeric: tabular-nums;
+}
+.app-shell .sync-view > p:first-child { margin-block-start: 0; }
+.app-shell .sync-view :is(form, .reminder-rule-list) {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 16px;
+}
+.app-shell .sync-view :is(.reminder-rule-list h3, .offline-shopping summary) { margin-block-start: 0; }
+.app-shell .sync-view form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: end;
+}
+.app-shell .sync-view form > p { grid-column: 1 / -1; margin: 0; }
+.app-shell .sync-view form > button { justify-self: start; }
+.app-shell .sync-view label { min-width: 0; margin: 0; }
+.app-shell .sync-view > label,
+.app-shell .reminder-rule-list > label { max-width: 32rem; }
+.app-shell .sync-view > label { margin-block-end: 8px; }
+.app-shell .sync-view label :is(input, select) { margin-top: 0; }
+.app-shell .sync-view article { border-color: #e7e1ed; }
+.app-shell .sync-view :is(time, small, .reminder-rule-meta, .reminder-rule-summary),
+.app-shell .desktop-reminder-permission { color: var(--mwb-muted); }
+.app-shell .desktop-reminder-permission { flex-wrap: wrap; }
+.app-shell .desktop-reminder-manual { margin-block-end: .5rem; font-size: .8125rem; }
+.app-shell .desktop-reminder-banner { color: var(--mwb-ink); background: var(--mwb-glass-strong); }
+.app-shell .reminder-rule-actions button { white-space: normal; }
+
+.app-shell :is(.sync-view, .knowledge) :is(time, input[type="date"], input[type="datetime-local"], input[type="number"]),
+.app-shell .desktop-reminder-banner time,
+.app-shell .reminder-fields dd:not(:first-of-type) {
+  font-family: var(--dt-num);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Documents, learning and meetings */
+.app-shell .detail-editor-form > .editor-context {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: .25rem .65rem;
+  margin-block-end: .65rem;
+}
+.app-shell .detail-editor-form .note-meta-pin {
+  width: auto;
+  padding-inline: .5rem;
+}
+.app-shell .note-meta-pin[aria-pressed="true"] {
+  color: var(--mwb-iris);
+  background: #eee8f7;
+  border-radius: 6px;
+}
+.app-shell .note-convert-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding-block: .625rem;
+}
+.app-shell .note-convert-bar > button {
+  width: auto;
+  min-height: 44px;
+  padding-inline: .625rem;
+  white-space: nowrap;
+}
+
+.app-shell .knowledge,
+.app-shell .knowledge :is(.learning-workspace, .meetings, .document-search) {
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: var(--mwb-radius);
+  background: var(--mwb-glass);
+  box-shadow: var(--mwb-glass-shadow);
+  color: var(--mwb-ink);
+}
+.app-shell .knowledge { width: min(100%, 58rem); }
+.app-shell .knowledge .document-search { margin-block: 1.25rem; }
+.app-shell .knowledge .document-search > h2 { margin-block-start: 0; }
+.app-shell .knowledge > label { gap: 6px 12px; }
+.app-shell .knowledge > label > select { width: min(100%, 26rem); margin: 0; }
+.app-shell .knowledge form label { min-width: 0; margin: 0; }
+.app-shell .knowledge :is(.meeting-content, .learning-content) > * { min-width: 0; }
+.app-shell .knowledge :is(form, article, .learning-source, .learning-fake, .learning-proposal, .learning-column,
+  .meeting-proposal, .meeting-task, .meeting-original) {
+  min-width: 0;
+  max-width: 100%;
+  padding: clamp(10px, 1.2vw, 16px);
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 12px;
+  background: var(--mwb-glass);
+}
+.app-shell .knowledge .learning-column { border-top-width: 3px; }
+.app-shell .learning-workspace .origin-COURSE_SOURCE { border-top-color: #5b87b5; }
+.app-shell .learning-workspace .origin-PERSONAL_UNDERSTANDING { border-top-color: #4e8f89; }
+.app-shell .learning-workspace .origin-AI_EXTENSION { border-top-color: #7c63c4; }
+.app-shell .knowledge :is(.learning-muted, .muted, small, .learning-values dt, .meeting-detail dt, .meeting-proposal header span) {
+  color: var(--mwb-muted);
+}
+.app-shell .knowledge :is(.learning-picker, blockquote),
+.app-shell .meetings fieldset fieldset { border-inline-start-color: #c7b8dd; }
+.app-shell .document-search li { border-bottom-color: #e7e0ef; }
+.app-shell .knowledge .draft-source[aria-pressed="true"],
+.app-shell .knowledge .draft-source:hover {
+  border-color: #c5b6df;
+  background: #f3effa;
+  color: #51416a;
+}
+.app-shell .knowledge :is(.learning-conflict, .learning-pending, .meeting-conflict, .meeting-pending) {
+  border-radius: 12px;
+}
+.app-shell .knowledge form :is(input, select, textarea),
+.app-shell .sync-view :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #dcd3e8;
+  border-radius: 10px;
+  background: #fffdff;
+  color: var(--mwb-ink);
+}
+.app-shell .knowledge .document-search input { min-width: 0; }
+.app-shell :is(.knowledge, .sync-view) button:not([class]) {
+  max-width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--mwb-glass-border);
+  border-radius: 10px;
+  background: #fffdff;
+  color: var(--mwb-ink);
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app-shell .knowledge :is(.learning-list, .meeting-list) li { padding-block: 4px; }
+.app-shell .knowledge :is(.learning-list, .meeting-list) li + li { border-block-start: 1px solid #e7e0ef; }
+.app-shell .knowledge :is(.learning-list, .meeting-list) li > button,
+.app-shell .knowledge > ul > li > button:first-child {
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: start;
+}
+.app-shell .knowledge :is(.learning-list, .meeting-list) li > button[aria-current="page"] {
+  border-color: #d8cce9;
+  background: #f1ecf8;
+  color: var(--mwb-iris);
+}
+
+.app-shell .p03-workbench .action-row-copy > strong,
+.app-shell .p03-boss-title strong,
+.app-shell .sync-view article strong,
+.app-shell .knowledge :is(.learning-list, .meeting-list) li > button,
+.app-shell .knowledge > ul > li > button:first-child,
+.app-shell .knowledge li > strong {
+  font-family: var(--dt-sans);
+  font-weight: 480;
+  letter-spacing: .015em;
+}
+
+.app-shell :is(.p03-workbench, .p03-detail, .p03-command-form, .p03-boss-group, .sync-view, .knowledge)
+  :is(button, summary, select, input:not([type="checkbox"], [type="radio"])) {
+  min-height: 44px;
+  max-width: 100%;
+}
+.app-shell :is(.p03-workbench, .p03-detail, .p03-command-form, .sync-view, .knowledge) summary {
+  align-content: center;
+}
+.app-shell :is(.sync-view, .knowledge) :is(button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--mwb-iris);
+  outline-offset: 2px;
+}
+
+@media (max-width: 650px) {
+  .app-shell .knowledge :is(.learning-columns, .learning-values, .meeting-detail) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .knowledge button { white-space: normal; }
+  .app-shell .knowledge :is(.learning-heading, .meeting-heading, .learning-list li, .meeting-list li) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .app-shell .knowledge .document-search form label { flex-basis: 100%; }
+  .app-shell .knowledge .document-search input { flex-basis: 100%; }
+  .app-shell .sync-view form { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,31 @@
+/* R4 follows existing tokens; only page density, contextual rail and confirmation. */
+.r4 .notes-section{display:flex;flex-direction:column}
+.r4 .list-heading{margin:0;min-height:44px}
+.r4 .list-controls{margin:8px 0 12px;gap:10px}
+.r4 .list-controls label{font-size:13px}
+.r4 .page-heading{margin-bottom:16px}
+.r4 .notes-toolbar{display:flex;align-items:end;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
+.r4 .notes-toolbar .list-controls{order:-1;flex:1;min-width:260px;margin:0}
+.r4 .notes-toolbar .list-heading{gap:8px;margin:0}
+.r4 .notes-toolbar .count{font-size:12px;white-space:nowrap}
+.r4 .today-toolbar{margin-bottom:12px}
+.r4 .technical-route{font-size:12px;margin-top:6px}
+.r4 .technical-route summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#67616f}
+.r4 .phase-group{margin-bottom:12px}.r4 .phase-group .progress-row{border:1px solid #e6e2ee;border-radius:10px;padding:18px}.r4 .phase-group h2{font-size:16px;margin:0 0 8px}
+.r4 .environment-status{font-size:12px;color:#67616f;margin-top:22px}
+.r4 .purge-dialog{padding:20px 24px;overflow-wrap:anywhere}
+.r4 dialog:has(.purge-dialog){width:620px;max-width:calc(100vw - 24px)}
+.r4 .purge-warning{font-size:14px;line-height:1.7}
+.r4 .purge-preview{max-height:230px;overflow:auto;border:1px solid #e6e2ee;border-radius:8px;padding:4px 16px;background:#fafafc}
+.r4 .purge-preview h3{font-size:14px;margin:12px 0 6px}
+.r4 .purge-preview ul{margin:0 0 12px;padding-left:18px}
+.r4 .purge-preview li{font-size:14px;line-height:1.8}
+.r4 .purge-policy{font-size:13px;color:#67616f;line-height:1.7}
+.r4 .backup-detail{font-size:13px;line-height:1.7;color:#67616f}.r4 .backup-detail summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.r4 .purge-typed{display:grid;gap:8px;font-size:14px}
+.r4 .purge-typed input{width:100%;min-height:44px;font-size:16px}
+.r4 .purge-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.r4 .danger-button{min-height:44px;padding:10px 16px;background:#963944;color:white;border:1px solid #963944;border-radius:8px;font-size:14px}
+.r4 .danger-button:disabled{background:#efe9ea;border-color:#e4dadd;color:#73656a;cursor:not-allowed}
+@media(min-width:768px){.r4 .list-controls .list-filter{max-width:500px}}
+@media(max-width:767px){.r4 .purge-dialog{padding:16px}.r4 .purge-preview{max-height:180px}.r4 .purge-actions{position:sticky;bottom:0;background:white;padding:12px 0}.r4 .list-heading .count{flex-basis:100%}.r4 .list-heading{gap:4px}.r4 .list-controls{gap:10px}.r4 .list-controls .list-filter{flex-basis:100%}}
